@@ -539,13 +539,20 @@ textarea::placeholder { color: var(--text-4); }
 
   const SUPA_URL = 'https://qznrmfrqbbkkbvvrxteu.supabase.co';
   const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF6bnJtZnJxYmJra2J2dnJ4dGV1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3MTUxMjIsImV4cCI6MjA5NDI5MTEyMn0.VPma99T8m9WqvGk4xArAwtXsAXuz6LgQps27LEefyd0';
-  const SB_HDR = {
+  const SB_HDR = {   // POST upsert (resolution=merge-duplicates)
     'Content-Type': 'application/json',
     'apikey': SUPA_KEY,
     'Authorization': 'Bearer ' + SUPA_KEY,
     'Prefer': 'resolution=merge-duplicates',
   };
-  const LS_KEY = 'wallace_journal';
+  const SB_HDR_P = { // PATCH — no Prefer header
+    'Content-Type': 'application/json',
+    'apikey': SUPA_KEY,
+    'Authorization': 'Bearer ' + SUPA_KEY,
+  };
+  const LS_KEY    = 'wallace_journal';
+  const DRAFT_KEY = 'wallace_journal_draft';
+  const OBX_KEY   = 'wallace_journal_outbox';
 
   // ── Date helpers ─────────────────────────────────────────────────
   function todayVan() {
@@ -577,34 +584,88 @@ textarea::placeholder { color: var(--text-4); }
   function putEntry(entry) { const a = getAll(); a[entry.date] = entry; setAll(a); }
 
   // ── Supabase ─────────────────────────────────────────────────────
-  async function sbUpsert(entry) {
+  // Saves all text fields; photos sent as [] so a photo failure never blocks text.
+  async function sbSaveText(entry) {
     try {
       const res = await fetch(SUPA_URL + '/rest/v1/journal_entries?on_conflict=date', {
         method: 'POST',
         headers: SB_HDR,
         body: JSON.stringify({
-          date: entry.date,
-          wins: entry.wins || '',
-          losses: entry.losses || '',
-          tomorrow: entry.tomorrow || '',
+          date:       entry.date,
+          wins:       entry.wins       || '',
+          losses:     entry.losses     || '',
+          tomorrow:   entry.tomorrow   || '',
           brain_dump: entry.brain_dump || '',
-          rating: entry.rating || null,
-          photos: entry.photos || [],
+          rating:     entry.rating     || null,
+          photos:     [],
           updated_at: new Date().toISOString(),
         }),
       });
       if (res.ok) {
-        console.log('JOURNAL SAVED TO SUPABASE:', entry.date, 'OK');
-        return true;
-      } else {
-        const detail = await res.text();
-        console.warn('JOURNAL SAVED TO SUPABASE: failed', res.status, detail);
-        return false;
+        console.log('[journal] text saved:', entry.date);
+        return { ok: true };
       }
+      const detail = await res.text();
+      console.warn('[journal] text save failed', res.status, detail);
+      return { ok: false, status: res.status, detail };
     } catch (e) {
-      console.warn('JOURNAL SAVED TO SUPABASE: error', e.message);
-      return false;
+      console.warn('[journal] text save error', e.message);
+      return { ok: false, status: 0, detail: e.message };
     }
+  }
+
+  // Patches photos onto an already-saved row; failures are logged but don't block.
+  async function sbSavePhotos(date, photos) {
+    if (!photos || !photos.length) return { ok: true };
+    try {
+      const res = await fetch(
+        SUPA_URL + '/rest/v1/journal_entries?date=eq.' + encodeURIComponent(date),
+        {
+          method: 'PATCH',
+          headers: SB_HDR_P,
+          body: JSON.stringify({ photos, updated_at: new Date().toISOString() }),
+        }
+      );
+      if (res.ok) {
+        console.log('[journal] photos saved:', date, photos.length, 'photo(s)');
+        return { ok: true };
+      }
+      const detail = await res.text();
+      console.warn('[journal] photos save failed', res.status, detail);
+      return { ok: false, status: res.status, detail };
+    } catch (e) {
+      console.warn('[journal] photos save error', e.message);
+      return { ok: false, status: 0, detail: e.message };
+    }
+  }
+
+  // Resizes to max 1600px and re-encodes as JPEG ~0.8 quality before storing in localStorage.
+  function compressImage(file) {
+    return new Promise(resolve => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const MAX = 1600;
+        let w = img.naturalWidth, h = img.naturalHeight;
+        if (w > MAX || h > MAX) {
+          const ratio = MAX / Math.max(w, h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.8));
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        const reader = new FileReader();
+        reader.onload = ev => resolve(ev.target.result);
+        reader.readAsDataURL(file);
+      };
+      img.src = url;
+    });
   }
 
   async function sbFetchAll() {
@@ -662,6 +723,7 @@ textarea::placeholder { color: var(--text-4); }
       b.classList.remove('sel-red', 'sel-yellow', 'sel-green');
       if (parseInt(b.dataset.r) === r) b.classList.add(cls);
     });
+    saveDraft();
   }
   function clearRating() {
     selectedRating = null;
@@ -701,16 +763,12 @@ textarea::placeholder { color: var(--text-4); }
   }
   function onPhotoInput(e) {
     const files = Array.from(e.target.files).slice(0, 3 - photos.length);
-    let loaded = 0;
-    files.forEach(file => {
-      const reader = new FileReader();
-      reader.onload = ev => {
-        photos.push(ev.target.result);
-        if (++loaded === files.length) renderPhotoSlots();
-      };
-      reader.readAsDataURL(file);
-    });
     e.target.value = '';
+    Promise.all(files.map(compressImage)).then(compressed => {
+      compressed.forEach(b64 => photos.push(b64));
+      renderPhotoSlots();
+      saveDraft();
+    });
   }
 
   // ── Button wiring ────────────────────────────────────────────────
@@ -725,6 +783,16 @@ textarea::placeholder { color: var(--text-4); }
       const img = e.target.closest('[data-lightbox]');
       if (img) { openLightbox(img.dataset.lightbox); }
     });
+
+    // Auto-draft: save to localStorage on every keystroke
+    ['fWins', 'fLosses', 'fTomorrow', 'fBrainDump'].forEach(id =>
+      document.getElementById(id).addEventListener('input', saveDraft)
+    );
+
+    // Flush outbox when connectivity or visibility is restored
+    window.addEventListener('online', flushOutbox);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) flushOutbox(); });
+
     wireBrainDump();
   }
 
@@ -766,19 +834,71 @@ textarea::placeholder { color: var(--text-4); }
 
   }
 
+  // ── Draft ─────────────────────────────────────────────────────────
+  function saveDraft() {
+    if (document.getElementById('formCard').style.display === 'none') return;
+    const draft = {
+      date:       TODAY,
+      wins:       document.getElementById('fWins').value,
+      losses:     document.getElementById('fLosses').value,
+      tomorrow:   document.getElementById('fTomorrow').value,
+      brain_dump: document.getElementById('fBrainDump').value,
+      rating:     selectedRating,
+    };
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch {}
+  }
+
+  function restoreDraft() {
+    if (getEntry(TODAY)) return; // already have a saved entry — don't clobber
+    try {
+      const d = JSON.parse(localStorage.getItem(DRAFT_KEY));
+      if (!d || d.date !== TODAY) return;
+      if (d.wins)       document.getElementById('fWins').value       = d.wins;
+      if (d.losses)     document.getElementById('fLosses').value     = d.losses;
+      if (d.tomorrow)   document.getElementById('fTomorrow').value   = d.tomorrow;
+      if (d.brain_dump) document.getElementById('fBrainDump').value  = d.brain_dump;
+      if (d.rating)     setRating(d.rating);
+    } catch {}
+  }
+
+  function clearDraft() { localStorage.removeItem(DRAFT_KEY); }
+
+  // ── Outbox ────────────────────────────────────────────────────────
+  function getOutbox() {
+    try { return JSON.parse(localStorage.getItem(OBX_KEY)) || {}; } catch { return {}; }
+  }
+  function setOutbox(o) { try { localStorage.setItem(OBX_KEY, JSON.stringify(o)); } catch {} }
+  function addToOutbox(entry) { const o = getOutbox(); o[entry.date] = entry; setOutbox(o); }
+  function dropFromOutbox(date) { const o = getOutbox(); delete o[date]; setOutbox(o); }
+
+  async function flushOutbox() {
+    const pending = Object.values(getOutbox());
+    if (!pending.length) return;
+    for (const entry of pending) {
+      const r = await sbSaveText(entry);
+      if (r.ok) {
+        putEntry(entry);
+        dropFromOutbox(entry.date);
+        if (entry.photos && entry.photos.length) sbSavePhotos(entry.date, entry.photos);
+        console.log('[journal] outbox: synced', entry.date);
+        if (entry.date === TODAY && !isEditMode) renderPage();
+      }
+    }
+  }
+
   // ── Save ─────────────────────────────────────────────────────────
   async function saveEntry() {
-    const wins = document.getElementById('fWins').value.trim();
-    const losses = document.getElementById('fLosses').value.trim();
-    const tomorrow = document.getElementById('fTomorrow').value.trim();
+    const wins      = document.getElementById('fWins').value.trim();
+    const losses    = document.getElementById('fLosses').value.trim();
+    const tomorrow  = document.getElementById('fTomorrow').value.trim();
     const brainDump = document.getElementById('fBrainDump').value.trim();
-    const existing = getEntry(TODAY);
+    const existing  = getEntry(TODAY);
     const entry = {
-      date: TODAY,
+      date:       TODAY,
       wins, losses, tomorrow,
       brain_dump: brainDump,
-      rating: selectedRating,
-      photos: photos.slice(),
+      rating:     selectedRating,
+      photos:     photos.slice(),
       created_at: (existing && existing.created_at) || new Date().toISOString(),
       updated_at: new Date().toISOString(),
     };
@@ -787,16 +907,38 @@ textarea::placeholder { color: var(--text-4); }
     btn.disabled = true;
     btn.textContent = 'Saving…';
 
-    const ok = await sbUpsert(entry);
-    if (!ok) {
+    // Save text first
+    const textResult = await sbSaveText(entry);
+
+    if (!textResult.ok) {
+      // Preserve locally and queue for retry
+      putEntry(entry);
+      addToOutbox(entry);
       btn.disabled = false;
       btn.textContent = 'Save entry';
-      showToast('Save failed — check connection', true);
+      const msg = textResult.status
+        ? 'Saved on device — will sync (error ' + textResult.status + ')'
+        : 'Saved on device — will sync when online';
+      showToast(msg, true);
+      // Still switch to read mode — entry is in localStorage
+      isEditMode = false;
+      renderPage();
       return;
     }
 
+    // Text saved — upload photos in the background (failure is non-fatal)
+    if (entry.photos.length) {
+      sbSavePhotos(TODAY, entry.photos).then(r => {
+        if (!r.ok) console.warn('[journal] photo upload failed:', r.status, r.detail);
+      });
+    }
+
+    clearDraft();
+    dropFromOutbox(TODAY);
     putEntry(entry);
     isEditMode = false;
+    btn.disabled = false;
+    btn.textContent = 'Save entry';
     showToast('Saved');
     renderPage();
   }
@@ -885,6 +1027,7 @@ textarea::placeholder { color: var(--text-4); }
       document.getElementById('fBrainDump').value = '';
       photos = [];
       clearRating();
+      restoreDraft(); // restore in-progress draft for new entries
     }
     renderPhotoSlots();
   }
@@ -1109,6 +1252,7 @@ textarea::placeholder { color: var(--text-4); }
 
     hideLoading();
     renderPage();
+    flushOutbox(); // sync anything that failed to save in a previous session
   }
 
 })();
