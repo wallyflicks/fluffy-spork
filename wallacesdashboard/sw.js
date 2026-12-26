@@ -1,11 +1,12 @@
 // Wallace's Dashboard — Service Worker
 // Handles: offline caching, push notifications, notification clicks
 
-const CACHE_NAME = 'wallace-v21';
+const CACHE_NAME = 'wallace-v22';
 const SHELL = [
   '/', '/index.html', '/health.html', '/gym.html',
   '/finance.html', '/notifications.html',
   '/calendar.html', '/notifications.js', '/topbar.js',
+  '/glass.css',
   '/icons/w-192.png', '/icons/w-512.png', '/manifest.json'
 ];
 

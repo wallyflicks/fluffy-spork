@@ -1,0 +1,609 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   glass.css — Wallace's Dashboard Glass Design System
+   Applied to: index, content, finance, gym, health,
+               journal, calendar, news, notifications, study
+   ═══════════════════════════════════════════════════════════════════════ */
+
+
+/* ── 0. DESIGN TOKENS ─────────────────────────────────────────────────── */
+:root {
+  /* Base palette */
+  --bg: #0b0d1a;
+  --bg-card: rgba(255,255,255,0.06);
+  --card: rgba(255,255,255,0.06);
+  --card-border: rgba(255,255,255,0.12);
+  --border: rgba(255,255,255,0.12);
+  --border-strong: rgba(255,255,255,0.22);
+
+  /* Glass surface */
+  --glass-bg: rgba(255,255,255,0.06);
+  --glass-border-color: rgba(255,255,255,0.12);
+  --glass-blur: blur(18px) saturate(140%);
+  --glass-blur-sm: blur(12px) saturate(130%);
+  --glass-shadow: 0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+  --glass-radius: 22px;
+  --glass-modal-bg: rgba(14,16,34,0.72);
+
+  /* Primary button */
+  --btn-primary-bg: linear-gradient(135deg, #4f6ef7 0%, #7c5cf7 100%);
+  --btn-primary-glow: 0 0 20px rgba(99,102,241,0.4);
+
+  /* Accent */
+  --indigo: #6366f1;
+  --indigo-dim: rgba(99,102,241,0.2);
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 2px rgba(99,102,241,0.5);
+}
+
+
+/* ── 1. AMBIENT BACKGROUND ────────────────────────────────────────────── */
+html {
+  background: var(--bg) !important;
+}
+
+body {
+  background: transparent !important;
+  position: relative;
+}
+
+/* Three radial glow spots: purple (top-left), blue-purple (bottom-right),
+   warm gold (centre) — all in body::before, position fixed, z-index -1 */
+body::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(ellipse 55% 48% at 20% 15%,
+      rgba(99,102,241,0.26) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 42% at 82% 74%,
+      rgba(139,92,246,0.22) 0%, transparent 52%),
+    radial-gradient(ellipse 38% 30% at 60% 42%,
+      rgba(242,192,99,0.08) 0%, transparent 48%),
+    var(--bg) !important;
+  animation: glowDrift 40s infinite alternate ease-in-out !important;
+}
+
+/* Subtle dot-grid texture layer */
+body::after {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.013) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.013) 1px, transparent 1px) !important;
+  background-size: 3px 3px !important;
+  opacity: 0.55 !important;
+  /* No animation on the grid layer */
+  animation: none !important;
+  filter: none !important;
+}
+
+@keyframes glowDrift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-10px, 14px) scale(1.025); }
+}
+
+
+/* ── 2. GLASS CARDS ───────────────────────────────────────────────────── */
+
+/* Full-glass top-level cards (get backdrop-filter) */
+.gm-card,
+.c-card,
+.fin-card,
+.card,
+.wh-card,
+.ic-card {
+  background: var(--glass-bg) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-color) !important;
+  border-radius: var(--glass-radius) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+/* Sub-cards: glass look but NO extra blur (avoid nested backdrop-filter) */
+.deal-card,
+.video-item,
+.payment-item,
+.fin-total-chip,
+.summary-stat,
+.bulk-card {
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(255,255,255,0.09) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08) !important;
+}
+
+/* Workout history card: smaller radius in list context */
+.wh-card {
+  border-radius: 16px !important;
+}
+
+/* Keep gradient accents on special card states */
+.gm-card.gm-all-done {
+  background: linear-gradient(135deg,
+    rgba(107,227,164,0.09), var(--glass-bg)) !important;
+  border-color: rgba(107,227,164,0.18) !important;
+}
+
+/* Workout rec cards */
+.po-rx-card {
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  border-radius: 16px !important;
+}
+.po-rx-card.po-rx-up {
+  background: linear-gradient(180deg,
+    rgba(110,231,183,0.08), rgba(255,255,255,0.03)) !important;
+  border-color: rgba(110,231,183,0.18) !important;
+}
+.po-rx-card.po-rx-down {
+  background: linear-gradient(180deg,
+    rgba(255,138,138,0.08), rgba(255,255,255,0.03)) !important;
+  border-color: rgba(255,138,138,0.18) !important;
+}
+
+
+/* ── 3. TABBAR ────────────────────────────────────────────────────────── */
+
+.tabbar {
+  background: rgba(11,13,26,0.78) !important;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-top: 1px solid rgba(255,255,255,0.08) !important;
+}
+
+.tabbar-inner {
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+}
+
+.tabbar-link.active {
+  background: rgba(255,255,255,0.16) !important;
+  color: rgba(255,255,255,0.95) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18) !important;
+}
+
+
+/* ── 4. MODALS & DRAWERS ──────────────────────────────────────────────── */
+
+/* Backdrop overlays: dark + no blur (avoids nesting blur inside blur) */
+.modal-overlay,
+.modal-bg,
+.po-modal-bg,
+.ic-modal-backdrop,
+.ql-modal-backdrop {
+  background: rgba(0,0,0,0.65) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Modal / drawer panels: strong glass */
+.modal-sheet,
+.po-modal,
+.ic-modal,
+.ql-modal {
+  background: var(--glass-modal-bg) !important;
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.12) !important;
+  border-radius: 24px !important;
+}
+
+/* Bottom-sheet: flat bottom edge */
+.modal-sheet {
+  border-radius: 24px 24px 0 0 !important;
+}
+
+/* ic-modal: rounded top (bottom-sheet pattern) */
+.ic-modal {
+  border-radius: 20px 20px 0 0 !important;
+}
+
+/* Health-style modals: .modal-bg > .modal */
+.modal-bg .modal {
+  background: var(--glass-modal-bg) !important;
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.12) !important;
+}
+
+
+/* ── 5. BUTTONS ───────────────────────────────────────────────────────── */
+
+/* Primary CTA → indigo/violet gradient */
+.goal-add-btn,
+.c-btn.primary,
+.fin-btn.primary,
+.po-btn-primary,
+.ql-modal-btn.primary {
+  background: var(--btn-primary-bg) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: var(--btn-primary-glow) !important;
+}
+
+.goal-add-btn:hover,
+.c-btn.primary:hover,
+.fin-btn.primary:hover,
+.po-btn-primary:hover {
+  filter: brightness(1.14) !important;
+  box-shadow: 0 0 28px rgba(99,102,241,0.55) !important;
+}
+
+/* General glass buttons: soft glass pill */
+.c-btn,
+.fin-btn,
+.po-btn-secondary,
+.po-icon-btn,
+.gm-push-btn,
+.gm-queue-btn,
+.notif-bell-btn,
+.icon-btn,
+.back-btn,
+.ht-manage-btn,
+.age-save-btn,
+.age-edit-btn,
+.ql-modal-btn {
+  background: rgba(255,255,255,0.07) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  border-radius: 999px !important;
+}
+
+/* Keep danger variant color / override above */
+.c-btn.danger,
+.fin-btn.danger {
+  background: transparent !important;
+  border-color: rgba(255,138,138,0.3) !important;
+}
+
+/* Button press: scale to 0.96, spring back */
+button:not(:disabled):active,
+a.tabbar-link:active {
+  transform: scale(0.96) !important;
+}
+
+button:not(:disabled) {
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              background 0.2s ease, color 0.2s ease,
+              box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+
+/* ── 6. INPUTS ────────────────────────────────────────────────────────── */
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+input[type="tel"],
+input[type="search"],
+input[type="url"],
+input[type="time"],
+input[type="week"],
+select,
+textarea,
+.c-input,
+.ql-input,
+.goal-input-wrap input {
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  border-radius: 12px !important;
+  color-scheme: dark;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="search"]:focus,
+select:focus,
+textarea:focus,
+.c-input:focus,
+.ql-input:focus,
+.goal-input-wrap input:focus {
+  outline: none !important;
+  border-color: var(--indigo) !important;
+  box-shadow: var(--focus-ring) !important;
+  background: rgba(255,255,255,0.08) !important;
+}
+
+/* Keep health.html's dark search field inside a modal overlay */
+.modal-bg input,
+.modal-bg select,
+.modal-bg textarea {
+  background: rgba(0,0,0,0.3) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+}
+.modal-bg input:focus,
+.modal-bg select:focus,
+.modal-bg textarea:focus {
+  border-color: var(--indigo) !important;
+  box-shadow: var(--focus-ring) !important;
+}
+
+
+/* ── 7. EYEBROW / CARD LABEL TITLES ──────────────────────────────────── */
+
+.gm-eyebrow,
+.po-rx-label,
+.ql-label,
+.dash-chart-label,
+.water-label {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: rgba(255,255,255,0.52) !important;
+}
+
+
+/* ── 8. PROGRESS BARS: animate to target value on load ───────────────── */
+
+.score-bar-fill,
+.gm-bar-seg-done,
+.water-bar-fill,
+.hist-bar-fill,
+.nutr-bar-fill,
+.ic-brow-bar-fill,
+.ic-progress-bar-fill,
+.fin-goal-bar-fill,
+.fin-wish-bar-fill {
+  transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1),
+              height 600ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+
+/* ── 9. KEYFRAMES ─────────────────────────────────────────────────────── */
+
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes checkPop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.25); }
+  72%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+@keyframes glassModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slideInTop {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ── 10. ANIMATION TRIGGERS ───────────────────────────────────────────── */
+
+/* Page-load card rise on all glass card types */
+.gm-card,
+.c-card,
+.fin-card,
+.card,
+.wh-card,
+.ic-card {
+  animation: cardRise 0.4s ease-out both;
+}
+
+/* Stagger delays: target the first 8 direct children of known page wrappers.
+   animation-delay (not shorthand) overrides only the delay, keeps the name. */
+:is(.page-shell, .shell, .po-shell, .content-shell, .fin-shell) > *:nth-child(1)
+  { animation-delay:   0ms; }
+:is(.page-shell, .shell, .po-shell, .content-shell, .fin-shell) > *:nth-child(2)
+  { animation-delay:  40ms; }
+:is(.page-shell, .shell, .po-shell, .content-shell, .fin-shell) > *:nth-child(3)
+  { animation-delay:  80ms; }
+:is(.page-shell, .shell, .po-shell, .content-shell, .fin-shell) > *:nth-child(4)
+  { animation-delay: 120ms; }
+:is(.page-shell, .shell, .po-shell, .content-shell, .fin-shell) > *:nth-child(5)
+  { animation-delay: 160ms; }
+:is(.page-shell, .shell, .po-shell, .content-shell, .fin-shell) > *:nth-child(6)
+  { animation-delay: 200ms; }
+:is(.page-shell, .shell, .po-shell, .content-shell, .fin-shell) > *:nth-child(7)
+  { animation-delay: 240ms; }
+:is(.page-shell, .shell, .po-shell, .content-shell, .fin-shell) > *:nth-child(8)
+  { animation-delay: 280ms; }
+
+/* Modal appear: fires when .show / .open class is added */
+.modal-overlay.open .modal-sheet {
+  animation: glassModalIn 220ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.po-modal-bg.show .po-modal {
+  animation: glassModalIn 220ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.modal-bg.show .modal {
+  animation: glassModalIn 220ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Checkbox: pop animation when .checked class is added */
+.goal-check.checked {
+  animation: checkPop 220ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Strikethrough wipe + fade via CSS transition (fires on class add/remove) */
+.goal-text {
+  position: relative;
+  transition: opacity 200ms ease;
+}
+
+.goal-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(255,255,255,0.45);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease-out;
+  pointer-events: none;
+}
+
+.goal-text.done {
+  text-decoration: none !important;
+  opacity: 0.5;
+}
+
+.goal-text.done::after {
+  transform: scaleX(1);
+}
+
+/* New item added slide-in (JS adds this class on insert) */
+.goal-row.newly-added {
+  animation: slideInTop 200ms ease-out both;
+}
+
+
+/* ── 11. RESPONSIVE ───────────────────────────────────────────────────── */
+
+/* Mobile: reduce blur depth for performance */
+@media (max-width: 600px) {
+  .gm-card,
+  .c-card,
+  .fin-card,
+  .card,
+  .wh-card,
+  .ic-card {
+    backdrop-filter: var(--glass-blur-sm);
+    -webkit-backdrop-filter: var(--glass-blur-sm);
+    border-radius: 18px !important;
+  }
+
+  .modal-sheet,
+  .po-modal,
+  .ic-modal,
+  .ql-modal {
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  .tabbar {
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  .modal-bg .modal {
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+}
+
+
+/* ── 12. FALLBACK: browsers without backdrop-filter ──────────────────── */
+
+@supports not (backdrop-filter: blur(1px)) {
+  .gm-card,
+  .c-card,
+  .fin-card,
+  .card,
+  .wh-card,
+  .ic-card {
+    background: rgba(24,26,46,0.92) !important;
+  }
+
+  .modal-sheet,
+  .po-modal,
+  .ic-modal,
+  .ql-modal,
+  .modal-bg .modal {
+    background: rgba(18,20,38,0.96) !important;
+  }
+
+  .tabbar {
+    background: rgba(11,13,26,0.97) !important;
+  }
+}
+
+/* Fallback: user requested reduced transparency (macOS/iOS accessibility) */
+@media (prefers-reduced-transparency: reduce) {
+  .gm-card,
+  .c-card,
+  .fin-card,
+  .card,
+  .wh-card,
+  .ic-card {
+    background: rgba(24,26,46,0.92) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .modal-sheet,
+  .po-modal,
+  .ic-modal,
+  .ql-modal,
+  .modal-bg .modal {
+    background: rgba(18,20,38,0.96) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .tabbar {
+    background: rgba(11,13,26,0.97) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+
+/* ── 13. PREFERS-REDUCED-MOTION KILL SWITCH ──────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+
+  /* Keep glow drift static */
+  body::before {
+    animation: none !important;
+  }
+
+  /* Restore plain text-decoration for strikethrough */
+  .goal-text.done {
+    text-decoration: line-through !important;
+    text-decoration-color: rgba(255,255,255,0.4) !important;
+  }
+
+  .goal-text.done::after {
+    display: none !important;
+  }
+}
