@@ -42,6 +42,12 @@
 
   /* Focus ring */
   --focus-ring:         0 0 0 2px rgba(74,158,255,0.40);
+
+  /* Override page-level semantic colours — muted, not neon */
+  --success:            rgba(74,222,128,0.88);
+  --good:               rgba(74,222,128,0.88);
+  --bad:                rgba(248,113,113,0.88);
+  --danger:             rgba(248,113,113,0.88);
 }
 
 
@@ -131,6 +137,21 @@ body::after {
   border-bottom: none !important;
 }
 
+/* Finance breakdown rows: divider rows, not nested boxes */
+.nw-breakdown-row {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--divider) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+.nw-breakdown-row:last-child {
+  border-bottom: none !important;
+}
+
 /* Workout rec cards */
 .po-rx-card {
   background: var(--glass-bg-deep) !important;
@@ -142,12 +163,12 @@ body::after {
 /* Keep semantic colour signals, just muted */
 .po-rx-card.po-rx-up {
   background: rgba(255,255,255,0.09) !important;
-  border-color: rgba(110,231,183,0.14) !important;
+  border-color: rgba(74,222,128,0.14) !important;
 }
 
 .po-rx-card.po-rx-down {
   background: rgba(255,255,255,0.09) !important;
-  border-color: rgba(255,138,138,0.14) !important;
+  border-color: rgba(248,113,113,0.14) !important;
 }
 
 
@@ -225,7 +246,9 @@ body::after {
 .fin-btn.primary,
 .po-btn-primary,
 .ql-modal-btn.primary,
-.btn-primary {
+.ic-btn.primary,
+.btn-primary,
+.wt-overlay-primary {
   background: var(--btn-primary-bg) !important;
   color: #fff !important;
   border-color: transparent !important;
@@ -267,7 +290,7 @@ body::after {
 .c-btn.danger,
 .fin-btn.danger {
   background: transparent !important;
-  border-color: rgba(255,138,138,0.28) !important;
+  border-color: rgba(248,113,113,0.28) !important;
 }
 
 /* Press (spring-out scale) */
@@ -353,23 +376,88 @@ textarea:focus,
 
 
 /* ── 8. SECTION LABELS — sentence case, normal tracking ─────────────── */
+/* Common label pattern across all pages */
 .gm-eyebrow,
+.gm-progress-label,
 .po-rx-label,
+.po-seg-label,
+.po-sub-title,
+.po-stat-label,
+.po-last-label,
+.po-bw-banner,
+.po-field > label,
+.po-tw-eyebrow,
+.po-set-section h4,
 .ql-label,
+.ql-today-total,
 .dash-chart-label,
 .water-label,
+.section-title,
+.section-label,
+.ht-today-label > span,
+.ht-grid-label,
+.age-label,
+.sync-bar,
+.fin-section-title,
+.fin-divider span,
+.fin-hero-label,
+.nw-row-label,
+.fin-field label,
+.fin-total-label,
+.nutr-stat-label,
+.parsed-item-header,
+.targets-hdr-label,
+.targets-lbl,
+.bulk-card-title,
+.sec-label,
+.sec-divider span,
+.c-field label,
+.summary-stat-label,
+.v-month-hdr,
+.ic-eyebrow,
+.ic-stat-label,
+.ic-breakdown-label,
+.ic-trend-label,
+.ic-stacked-label,
+.ic-label,
+.ic-section-divider,
+.entry-field-label,
+.entry-read-label,
 .notif-section-label,
 .interests-label,
-.interests-sub {
+.interests-sub,
+.gym-cal-title {
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
   color: var(--text-2) !important;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif !important;
+}
+
+/* Score ring label & quote label */
+.score-ring-label,
+.score-quote-label,
+.score-bar-row span {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* Page date — keep mono but normalize tracking */
+.page-date {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
 }
 
 
-/* ── 9. PROGRESS BARS ───────────────────────────────────────────────── */
+/* ── 9. MONEY AMOUNTS — white, not neon green ───────────────────────── */
+.fin-inline-big,
+.fin-inv-account-val {
+  color: var(--text) !important;
+}
+
+
+/* ── 10. PROGRESS BARS ──────────────────────────────────────────────── */
 .score-bar-fill,
 .gm-bar-seg-done,
 .water-bar-fill,
@@ -385,7 +473,7 @@ textarea:focus,
 }
 
 
-/* ── 10. KEYFRAMES ──────────────────────────────────────────────────── */
+/* ── 11. KEYFRAMES ──────────────────────────────────────────────────── */
 @keyframes fadein {
   from { opacity: 0; }
   to   { opacity: 1; }
@@ -409,7 +497,7 @@ textarea:focus,
 }
 
 
-/* ── 11. ANIMATION TRIGGERS ─────────────────────────────────────────── */
+/* ── 12. ANIMATION TRIGGERS ─────────────────────────────────────────── */
 /* Cards: simple opacity fade on load, no translateY, no stagger */
 .gm-card,
 .c-card,
@@ -470,7 +558,7 @@ textarea:focus,
 }
 
 
-/* ── 12. RESPONSIVE ─────────────────────────────────────────────────── */
+/* ── 13. RESPONSIVE ─────────────────────────────────────────────────── */
 @media (max-width: 600px) {
   .gm-card,
   .c-card,
@@ -506,7 +594,7 @@ textarea:focus,
 }
 
 
-/* ── 13. SOLID FALLBACK (no backdrop-filter support) ────────────────── */
+/* ── 14. SOLID FALLBACK (no backdrop-filter support) ────────────────── */
 @supports not (backdrop-filter: blur(1px)) {
   .gm-card,
   .c-card,
@@ -567,7 +655,7 @@ textarea:focus,
 }
 
 
-/* ── 14. REDUCED MOTION KILL SWITCH ─────────────────────────────────── */
+/* ── 15. REDUCED MOTION KILL SWITCH ─────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -586,5 +674,10 @@ textarea:focus,
 
   .goal-text.done::after {
     display: none !important;
+  }
+
+  /* Ticker: static, no scroll */
+  .ticker-track {
+    animation: none !important;
   }
 }

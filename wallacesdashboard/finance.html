@@ -110,8 +110,8 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 0 calc(env(safe-area-
 }
 .fin-btn:hover  { background: rgba(255,255,255,0.09); }
 .fin-btn:active { transform: scale(0.96); }
-.fin-btn.primary { background: var(--good); color: #000; border-color: transparent; }
-.fin-btn.primary:hover { background: #5fd4a6; }
+.fin-btn.primary { background: linear-gradient(160deg, #3B82F6 0%, #2563EB 100%); color: #fff; border-color: transparent; }
+.fin-btn.primary:hover { filter: brightness(1.10); }
 .fin-btn.danger { color: var(--bad); border-color: rgba(248,113,113,0.25); background: transparent; }
 .fin-btn.danger.confirming { background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.4); }
 .fin-btn.sm { padding: 6px 11px; font-size: 11px; border-radius: 8px; }
@@ -1017,7 +1017,7 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 0 calc(env(safe-area-
       if (d.value != null) {
         const y = yOf(d.value);
         ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#6ee7b7'; ctx.fill();
+        ctx.fillStyle = 'rgba(74,222,128,0.88)'; ctx.fill();
         ctx.strokeStyle = '#0a0a0b'; ctx.lineWidth = 1.5; ctx.stroke();
       } else {
         ctx.beginPath(); ctx.arc(x, padT + cH - 2, 3, 0, Math.PI * 2);
@@ -1052,7 +1052,7 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 0 calc(env(safe-area-
       if (prev) {
         const diff = hit.value - prev.valueCAD;
         const pct  = prev.valueCAD > 0 ? diff / prev.valueCAD * 100 : 0;
-        const col  = diff >= 0 ? '#6ee7b7' : '#ff8a8a';
+        const col  = diff >= 0 ? 'rgba(74,222,128,0.88)' : 'rgba(248,113,113,0.88)';
         const sgn  = diff >= 0 ? '+' : '';
         changeHtml = `<br><span style="color:${col}">${sgn}$${Math.abs(diff).toFixed(2)} (${sgn}${pct.toFixed(1)}%)</span>`;
       }
@@ -1368,7 +1368,7 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 0 calc(env(safe-area-
     wrap.style.display = 'block';
     const labels = stocks.map(s => s.ticker);
     const data   = stocks.map(s => +(s.lastPrice * s.shares).toFixed(2));
-    const colors = ['#6ee7b7','#7dd3fc','#fbbf24','#f472b6','#a78bfa','#34d399','#60a5fa','#fb923c'];
+    const colors = ['rgba(74,222,128,0.88)','#7dd3fc','#fbbf24','#f472b6','#a78bfa','rgba(74,222,128,0.6)','#60a5fa','#fb923c'];
     const ctx    = document.getElementById('stockDonut');
     if (stockDonutChart) {
       stockDonutChart.data.labels = labels;
@@ -1584,7 +1584,7 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 0 calc(env(safe-area-
 
     const ctx = document.getElementById('subDonut');
     const labels = subs.map(s => s.name), data = subs.map(s => s.costMonthly);
-    const colors = ['#6ee7b7','#7dd3fc','#fbbf24','#f472b6','#a78bfa','#34d399','#60a5fa','#fb923c','#f87171','#e879f9'];
+    const colors = ['rgba(74,222,128,0.88)','#7dd3fc','#fbbf24','#f472b6','#a78bfa','rgba(74,222,128,0.6)','#60a5fa','#fb923c','rgba(248,113,113,0.88)','#e879f9'];
     if (!subs.length) { if (subDonutChart) { subDonutChart.destroy(); subDonutChart = null; } return; }
     if (subDonutChart) { subDonutChart.data.labels = labels; subDonutChart.data.datasets[0].data = data; subDonutChart.update(); }
     else subDonutChart = new Chart(ctx, {

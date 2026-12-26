@@ -16,7 +16,7 @@
       --text-primary: #FAFAFA;
       --text-secondary: #B8B6B0;
       --text-tertiary: #76746E;
-      --success: #6BE3A4;
+      --success: rgba(74,222,128,0.88);
       --warning: #F2C063;
       --danger: #FF6B6B;
       --card: rgba(255,255,255,0.04);
@@ -115,10 +115,10 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-family: var(--mono);
+      font-family: var(--sans);
       font-size: 10px;
       color: var(--text-tertiary);
-      letter-spacing: 0.08em;
+      letter-spacing: 0;
       margin-bottom: 2px;
     }
 
@@ -178,8 +178,8 @@
       width: 7px;
       height: 7px;
       border-radius: 999px;
-      background: var(--success);
-      box-shadow: 0 0 8px rgba(107,227,164,0.7);
+      background: var(--accent, #4A9EFF);
+      box-shadow: 0 0 8px rgba(74,158,255,0.5);
       animation: pulseDot 1.6s infinite ease-in-out;
     }
 
@@ -199,43 +199,50 @@
       display: flex;
       align-items: center;
       min-width: 0;
+      /* fade edges */
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, black 24px, black calc(100% - 24px), transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, black 24px, black calc(100% - 24px), transparent 100%);
     }
 
+    /* Marquee track — duplicated content, translateX(0 → -50%) */
     .ticker-track {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      overflow: hidden;
-      min-width: 0;
-      flex: 1;
+      gap: 0;
       white-space: nowrap;
+      will-change: transform;
+      /* animation applied inline via JS once duration is known */
+    }
+
+    .ticker-track.scrolling {
+      animation: ticker-marquee var(--ticker-dur, 20s) linear infinite;
+    }
+
+    .ticker-track.paused {
+      animation-play-state: paused;
+    }
+
+    /* Each item in the scrolling track */
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 20px 0 0;
+      flex-shrink: 0;
     }
 
     .ticker-item-text {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      min-width: 0;
       font-size: 12.5px;
       font-weight: 500;
       color: var(--text-primary);
-    }
-
-    .ticker-more-chip {
-      flex-shrink: 0;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.10);
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-secondary);
+      white-space: nowrap;
     }
 
     .ticker-item-icon {
       color: var(--text-tertiary);
       min-width: 14px;
       text-align: center;
+      flex-shrink: 0;
     }
     .ticker-item-icon.done { color: var(--success); }
 
@@ -256,28 +263,75 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    .ticker-expand {
-      border-radius: 10px;
+    /* Glass popup — appears below ticker on tap */
+    .ticker-popup {
+      border-radius: 14px;
       overflow: hidden;
-      background: rgba(0,0,0,0.22);
-      border: 1px solid rgba(255,255,255,0.08);
-      animation: tickerExpand 180ms ease-out both;
+      background: rgba(28,28,30,0.92);
+      backdrop-filter: blur(24px) saturate(120%);
+      -webkit-backdrop-filter: blur(24px) saturate(120%);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.40),
+                  inset 0 1px 0 rgba(255,255,255,0.08);
+      animation: tickerExpand 180ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
-    .ticker-expand-row {
+    .ticker-popup-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      font-size: 12.5px;
+      gap: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--text-primary);
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.12s;
     }
 
-    .ticker-expand-row:last-child {
+    .ticker-popup-row:last-child {
       border-bottom: none;
     }
+
+    .ticker-popup-row:hover {
+      background: rgba(255,255,255,0.05);
+    }
+
+    .ticker-popup-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      background: rgba(0,0,0,0.20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 10px;
+      color: transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .ticker-popup-row.done .ticker-popup-check {
+      background: var(--success);
+      border-color: transparent;
+      color: rgba(0,0,0,0.6);
+    }
+
+    .ticker-popup-text {
+      flex: 1;
+      transition: opacity 0.15s;
+    }
+
+    .ticker-popup-row.done .ticker-popup-text {
+      opacity: 0.42;
+      text-decoration: line-through;
+      text-decoration-color: rgba(255,255,255,0.3);
+    }
+
+    /* Ticker not clickable when no goals */
+    .goal-ticker[data-noclip="true"] { cursor: default; }
 
     .section {
       display: flex;
@@ -289,11 +343,11 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--text-tertiary);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--text-secondary);
     }
 
     .section-title::before {
@@ -343,10 +397,10 @@
 
     .gm-eyebrow {
       margin: 0;
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--text-tertiary);
+      font-size: 11px;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text-secondary);
     }
 
     .gm-progress-row {
@@ -372,9 +426,9 @@
 
     .gm-progress-label {
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.10em;
-      text-transform: uppercase;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
       color: var(--text-tertiary);
       font-family: var(--sans);
     }
@@ -396,7 +450,7 @@
 
     .gm-bar-seg-done {
       background: var(--success);
-      box-shadow: 0 0 6px rgba(107,227,164,0.40);
+      box-shadow: none;
     }
 
     .goal-list {
@@ -431,7 +485,7 @@
     }
 
     .goal-row:hover { background: rgba(255,255,255,0.06); }
-    .goal-row.done { opacity: 0.45; background: rgba(107,227,164,0.04); }
+    .goal-row.done { opacity: 0.45; background: rgba(74,222,128,0.03); }
     .goal-row.queued { background: rgba(242,192,99,0.10); box-shadow: inset 3px 0 0 0 #F2C063; color: #FFE2A8; }
 
     .goal-drag {
@@ -464,7 +518,7 @@
 
     .goal-check.checked {
       background: var(--success);
-      box-shadow: 0 0 12px rgba(107,227,164,0.40);
+      box-shadow: 0 0 10px rgba(74,222,128,0.28);
       border-color: transparent;
     }
 
@@ -560,7 +614,7 @@
       -webkit-tap-highlight-color: transparent;
     }
     .goal-recur:hover { opacity: 0.65; }
-    .goal-recur.active { color: var(--success); opacity: 0.85; }
+    .goal-recur.active { color: rgba(74,222,128,0.88); opacity: 0.85; }
     .goal-recur.active:hover { opacity: 1; }
 
     .goal-actions {
@@ -763,7 +817,7 @@
     .score-bar-fill {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #6BE3A4, #4BB788);
+      background: linear-gradient(90deg, rgba(74,222,128,0.88), rgba(74,222,128,0.6));
       transition: width 0.4s ease;
     }
     /* Quote section */
@@ -797,8 +851,8 @@
 
     /* ── Habit Tracker ── */
     .ht-today-label {
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--text-tertiary);
+      font-size: 11px; font-weight: 500; letter-spacing: 0;
+      text-transform: none; color: var(--text-secondary);
       margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
     }
     .ht-manage-btn {
@@ -816,24 +870,24 @@
       cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background 0.15s;
     }
     .ht-habit-row:hover { background: rgba(255,255,255,0.06); }
-    .ht-habit-row.done { background: rgba(107,227,164,0.06); border-color: rgba(107,227,164,0.14); }
+    .ht-habit-row.done { background: rgba(74,222,128,0.05); border-color: rgba(74,222,128,0.12); }
     .ht-habit-name { flex: 1; font-size: 13px; }
     .ht-habit-row.done .ht-habit-name {
       text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.3);
       color: var(--text-tertiary);
     }
     .ht-grid-label {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
-      color: var(--text-tertiary); text-transform: uppercase; margin: 16px 0 8px;
+      font-size: 11px; font-weight: 500; letter-spacing: 0;
+      color: var(--text-secondary); text-transform: none; margin: 16px 0 8px;
     }
     .ht-grid {
       display: grid; gap: 5px 6px; overflow-x: auto;
     }
     .ht-grid-day-hdr {
-      font-size: 9px; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--text-tertiary); text-align: center;
+      font-size: 9px; font-weight: 500; letter-spacing: 0;
+      text-transform: none; color: var(--text-tertiary); text-align: center;
     }
-    .ht-grid-day-hdr.is-today { color: var(--success); }
+    .ht-grid-day-hdr.is-today { color: var(--accent, #4A9EFF); }
     .ht-grid-habit-name {
       font-size: 11px; color: var(--text-secondary); padding-right: 6px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -846,9 +900,9 @@
     }
     .ht-cell.done {
       background: var(--success); border-color: transparent;
-      box-shadow: 0 0 6px rgba(107,227,164,0.35);
+      box-shadow: none;
     }
-    .ht-cell.is-today { border-color: rgba(107,227,164,0.3); }
+    .ht-cell.is-today { border-color: rgba(74,222,128,0.25); }
     .ht-manage-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
     .ht-manage-row {
       display: flex; align-items: center; gap: 10px;
@@ -950,8 +1004,8 @@
       width: 100% !important; height: 200px !important;
     }
     .dash-chart-label {
-      font-size: 9px; font-weight: 700; letter-spacing: 0.16em;
-      color: rgba(255,255,255,0.3); margin-bottom: 12px; text-transform: uppercase;
+      font-size: 11px; font-weight: 500; letter-spacing: 0;
+      color: rgba(255,255,255,0.45); margin-bottom: 12px; text-transform: none;
     }
     .dash-header-row {
       display: flex;
@@ -1014,12 +1068,12 @@
     }
     .age-save-btn:hover { background: rgba(255,255,255,0.12); color: var(--text-primary); }
     .age-label {
-      font-family: var(--mono);
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--text-tertiary);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--text-secondary);
       margin-bottom: 1px;
     }
     .age-number-row {
@@ -1051,7 +1105,7 @@
 
     /* ─── Quick Log ─────────────────────────────────────────────────── */
     .ql-card { padding: 18px 20px 16px; gap: 4px; }
-    .ql-today-total { display: flex; align-items: baseline; gap: 8px; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 11px; color: var(--text-tertiary); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .ql-today-total { display: flex; align-items: baseline; gap: 8px; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 11px; color: var(--text-tertiary); font-weight: 500; letter-spacing: 0; text-transform: none; }
     .ql-today-amt { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--success); }
     .ql-today-amt.usd { color: var(--text-secondary); }
     .ql-today-sep { opacity: 0.4; }
@@ -1069,23 +1123,23 @@
     .ql-btn { width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.05); color: var(--text-primary); font-size: 16px; font-weight: 700; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
     .ql-btn:hover { background: rgba(255,255,255,0.09); }
     .ql-btn:disabled { opacity: 0.3; cursor: default; }
-    .ql-btn.plus { color: #000; background: var(--success); border-color: transparent; }
-    .ql-btn.plus:hover { background: #5fd4a6; }
+    .ql-btn.plus { color: #fff; background: linear-gradient(160deg, #3B82F6 0%, #2563EB 100%); border-color: transparent; }
+    .ql-btn.plus:hover { filter: brightness(1.10); }
     .ql-empty { font-size: 12px; color: var(--text-tertiary); text-align: center; padding: 10px 0; font-style: italic; }
 
     .ql-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(8px); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; }
     .ql-modal { background: #111113; border: 1px solid rgba(255,255,255,0.10); border-radius: 18px; width: 100%; max-width: 340px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
     .ql-modal-title { font-size: 14px; font-weight: 700; color: var(--text-primary); margin: 0; }
     .ql-field { display: flex; flex-direction: column; gap: 5px; }
-    .ql-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary); }
+    .ql-label { font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-tertiary); }
     .ql-input { padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: var(--text-primary); font-family: var(--sans); font-size: 13px; width: 100%; -webkit-appearance: none; color-scheme: dark; }
     .ql-input:focus { outline: none; border-color: rgba(107,227,164,0.4); }
     .ql-checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); cursor: pointer; user-select: none; }
     .ql-modal-actions { display: flex; gap: 8px; }
     .ql-modal-btn { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); color: var(--text-primary); font-family: var(--sans); font-weight: 600; font-size: 13px; cursor: pointer; }
     .ql-modal-btn:hover { background: rgba(255,255,255,0.10); }
-    .ql-modal-btn.primary { background: var(--success); color: #000; border-color: transparent; }
-    .ql-modal-btn.primary:hover { background: #5fd4a6; }
+    .ql-modal-btn.primary { background: linear-gradient(160deg, #3B82F6 0%, #2563EB 100%); color: #fff; border-color: transparent; }
+    .ql-modal-btn.primary:hover { filter: brightness(1.10); }
 
 
   </style>
@@ -1127,7 +1181,7 @@
         </div>
         <div class="goal-ticker-meta" id="goalTickerMeta">0/0</div>
       </div>
-      <div class="ticker-expand" id="goalTickerExpand" hidden></div>
+      <div class="ticker-popup" id="goalTickerPopup" hidden></div>
     </div>
 
     <section class="gm-card score-card" id="dailyScoreCard">
@@ -1161,7 +1215,7 @@
           <div id="gmProgressRing" style="position:relative;width:56px;height:56px;flex-shrink:0">
             <svg width="56" height="56" viewBox="0 0 56 56" style="transform:rotate(-90deg)">
               <circle cx="28" cy="28" r="22" fill="none" stroke="#2a2a2a" stroke-width="5"/>
-              <circle id="gmRingFill" cx="28" cy="28" r="22" fill="none" stroke="#22c55e" stroke-width="5"
+              <circle id="gmRingFill" cx="28" cy="28" r="22" fill="none" stroke="rgba(74,222,128,0.88)" stroke-width="5"
                 stroke-dasharray="138.23 138.23" stroke-dashoffset="138.23" stroke-linecap="round"/>
             </svg>
             <div id="gmRingPct" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);color:var(--text-primary)">0%</div>
@@ -1291,11 +1345,24 @@
     const goalTickerStage = document.getElementById('goalTickerStage');
     const goalTickerMeta = document.getElementById('goalTickerMeta');
     let _tickerOpen = false;
+
+    // Pause marquee on hover / touch
+    const _tickerEl = document.getElementById('goalTicker');
+    const _trackEl  = document.getElementById('tickerTrack');
+    if (_tickerEl && _trackEl) {
+      _tickerEl.addEventListener('mouseenter', () => _trackEl.classList.add('paused'));
+      _tickerEl.addEventListener('mouseleave', () => _trackEl.classList.remove('paused'));
+      _tickerEl.addEventListener('touchstart', () => _trackEl.classList.add('paused'), { passive: true });
+      _tickerEl.addEventListener('touchend',   () => _trackEl.classList.remove('paused'), { passive: true });
+    }
+
+    // Tap opens glass popup
     document.getElementById('goalTicker').addEventListener('click', () => {
-      const expand = document.getElementById('goalTickerExpand');
-      if (!expand || _lastTickerItems.length <= 1) return;
+      const popup = document.getElementById('goalTickerPopup');
+      if (!popup || !_lastTickerItems.length || _lastTickerItems[0].status === 'empty') return;
       _tickerOpen = !_tickerOpen;
-      expand.hidden = !_tickerOpen;
+      popup.hidden = !_tickerOpen;
+      if (_tickerOpen) _buildTickerPopup();
     });
     const syncDot = document.getElementById('syncDot');
     const syncLabel = document.getElementById('syncLabel');
@@ -2001,9 +2068,10 @@
       setStreak({ count, lastProcessedDate: lastDate });
     }
 
-    // ─── TICKER (static row + tap-to-expand) ─────────────────────────────────
+    // ─── TICKER (marquee + glass popup on tap) ───────────────────────────────
     let _lastTickerJson = '';
     let _lastTickerItems = [];
+    let _tickerDurSet = false;
 
     function buildTickerItems() {
       const todayGoals = getGoalsFor(getTodayKey());
@@ -2011,8 +2079,22 @@
       const doneCount = todayGoals.filter(g => g.done).length;
       if (total === 0) return [{ status: 'empty', text: 'No goals set for today — add one to get rolling.' }];
       if (doneCount === total) return [{ status: 'done', text: '✓ All goals done — solid day.' }];
-      const pending = todayGoals.filter(g => !g.done).map(g => ({ status: 'pending', text: g.text }));
+      const pending = todayGoals.filter(g => !g.done).map(g => ({ status: 'pending', text: g.text, id: g.id }));
       return pending.length ? pending : [{ status: 'done', text: '✓ All goals done — solid day.' }];
+    }
+
+    function _makeTickerItem(item) {
+      const span = document.createElement('span');
+      span.className = 'ticker-item';
+      const icon = document.createElement('span');
+      icon.className = 'ticker-item-icon' + (item.status === 'done' ? ' done' : '');
+      icon.textContent = item.status === 'done' ? '✓' : item.status === 'pending' ? '○' : '·';
+      const txt = document.createElement('span');
+      txt.className = 'ticker-item-text';
+      txt.textContent = item.text;
+      span.appendChild(icon);
+      span.appendChild(txt);
+      return span;
     }
 
     function renderTicker() {
@@ -2023,60 +2105,87 @@
       const done = todayGoals.filter(g => g.done).length;
       goalTickerMeta.textContent = `${done}/${total}`;
 
-      const newJson = JSON.stringify(items);
-      if (newJson === _lastTickerJson) return;
+      const newJson = JSON.stringify(items.map(i => i.text + i.status));
+      if (newJson === _lastTickerJson && _tickerDurSet) return; // meta updated, layout unchanged
       _lastTickerJson = newJson;
+      _tickerDurSet = false;
 
       const track = document.getElementById('tickerTrack');
-      const expand = document.getElementById('goalTickerExpand');
-      const goalTicker = document.getElementById('goalTicker');
+      const popup  = document.getElementById('goalTickerPopup');
       if (!track) return;
 
-      // Static first item + "+N more" chip — no marquee
+      // Stop animation while rebuilding
+      track.classList.remove('scrolling');
+      track.style.removeProperty('--ticker-dur');
       track.innerHTML = '';
-      if (items.length > 0) {
-        const first = items[0];
-        const icon = document.createElement('span');
-        icon.className = 'ticker-item-icon' + (first.status === 'done' ? ' done' : '');
-        icon.style.flexShrink = '0';
-        icon.textContent = first.status === 'done' ? '✓' : first.status === 'pending' ? '○' : '·';
+
+      // Build single copy for measurement
+      items.forEach(item => track.appendChild(_makeTickerItem(item)));
+
+      // Measure after paint
+      requestAnimationFrame(() => {
+        const stage = document.getElementById('goalTickerStage');
+        const contentW = track.scrollWidth;
+        const stageW   = stage ? stage.offsetWidth : 300;
+
+        if (contentW <= stageW) {
+          // Content fits — static, no scroll needed
+          _tickerDurSet = true;
+          return;
+        }
+
+        // Duplicate for seamless loop, then animate
+        items.forEach(item => track.appendChild(_makeTickerItem(item)));
+        const dur = Math.max(8, contentW / 40);
+        track.style.setProperty('--ticker-dur', dur + 's');
+        track.classList.add('scrolling');
+        _tickerDurSet = true;
+      });
+
+      // Auto-close popup if items changed
+      if (_tickerOpen && popup) {
+        _tickerOpen = false;
+        popup.hidden = true;
+      }
+    }
+
+    function _buildTickerPopup() {
+      const popup = document.getElementById('goalTickerPopup');
+      if (!popup) return;
+      popup.innerHTML = '';
+      const todayGoals = getGoalsFor(getTodayKey());
+      todayGoals.forEach(goal => {
+        const row = document.createElement('div');
+        row.className = 'ticker-popup-row' + (goal.done ? ' done' : '');
+        const chk = document.createElement('span');
+        chk.className = 'ticker-popup-check';
+        chk.textContent = goal.done ? '✓' : '';
         const txt = document.createElement('span');
-        txt.className = 'ticker-item-text';
-        txt.textContent = first.text;
-        track.appendChild(icon);
-        track.appendChild(txt);
-        if (items.length > 1) {
-          const chip = document.createElement('span');
-          chip.className = 'ticker-more-chip';
-          chip.textContent = `+${items.length - 1}`;
-          track.appendChild(chip);
-        }
-      }
-
-      // Update expand panel
-      if (expand) {
-        expand.innerHTML = '';
-        items.forEach(item => {
-          const row = document.createElement('div');
-          row.className = 'ticker-expand-row';
-          const icon = document.createElement('span');
-          icon.className = 'ticker-item-icon' + (item.status === 'done' ? ' done' : '');
-          icon.textContent = item.status === 'done' ? '✓' : item.status === 'pending' ? '○' : '·';
-          const txt = document.createElement('span');
-          txt.textContent = item.text;
-          row.appendChild(icon);
-          row.appendChild(txt);
-          expand.appendChild(row);
+        txt.className = 'ticker-popup-text';
+        txt.textContent = goal.text;
+        row.appendChild(chk);
+        row.appendChild(txt);
+        row.addEventListener('click', (e) => {
+          e.stopPropagation();
+          // Find the real checkbox in the goal list and click it
+          const realChk = document.querySelector(`.gm-list .goal-check[data-goal-id="${goal.id}"]`);
+          if (realChk) {
+            realChk.click();
+          } else {
+            // Fallback: direct toggle
+            const goals = getGoalsFor(getTodayKey());
+            const item = goals.find(g => g.id === goal.id);
+            if (!item) return;
+            item.done = !item.done;
+            item.doneAt = item.done ? Date.now() : null;
+            touch(item, 'done');
+            saveGoalsFor(getTodayKey(), goals);
+            syncKeyNow(getTodayKey());
+            loadLists();
+          }
         });
-        // Auto-close if only 1 item remains
-        if (items.length <= 1 && _tickerOpen) {
-          _tickerOpen = false;
-          expand.hidden = true;
-        }
-      }
-
-      // Cursor signals interactivity when there are multiple items
-      if (goalTicker) goalTicker.style.cursor = items.length > 1 ? 'pointer' : 'default';
+        popup.appendChild(row);
+      });
     }
 
     window.addEventListener('goals-changed', () => {
@@ -2084,6 +2193,7 @@
       renderTodayHeader();
       renderTomorrowCount();
       loadLists();
+      if (_tickerOpen) _buildTickerPopup();
     });
 
     // ─── RENDER ───────────────────────────────────────────────────────────────
@@ -2155,6 +2265,7 @@
       checkbox.type = 'button';
       checkbox.className = 'goal-check';
       checkbox.setAttribute('aria-label', goal.done ? 'Mark undone' : 'Mark done');
+      checkbox.dataset.goalId = goal.id;
       if (goal.done) checkbox.classList.add('checked');
       if (!readOnly) row.appendChild(checkbox);
 
