@@ -2723,6 +2723,7 @@ img, video, canvas, svg { max-width: 100%; }
 
   $('poTwDoneBtn').addEventListener('click', () => {
     const todayKey = wtDateKey(new Date());
+    const wasLogged = !!doneDays[todayKey];
     if (doneDays[todayKey]) {
       delete doneDays[todayKey];
     } else {
@@ -2733,6 +2734,22 @@ img, video, canvas, svg { max-width: 100%; }
     renderWorkoutHistory();
     renderRestPattern();
     renderWorkoutCalendar();
+    // Sync gym streaks — add=true when we just logged, add=false when we un-logged
+    if (window.gymStreakSync) {
+      window.gymStreakSync(todayKey, !wasLogged).catch(e => {
+        const msg = 'Streak sync failed: ' + (e.message || e);
+        const t = document.createElement('div');
+        t.textContent = msg;
+        Object.assign(t.style, {
+          position:'fixed', bottom:'80px', left:'50%', transform:'translateX(-50%)',
+          background:'rgba(220,60,60,0.92)', color:'#fff', padding:'10px 18px',
+          borderRadius:'10px', fontSize:'13px', zIndex:'9999', maxWidth:'88vw',
+          textAlign:'center', boxShadow:'0 4px 16px rgba(0,0,0,0.4)'
+        });
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 5000);
+      });
+    }
   });
 
   // ============================================================
@@ -4063,5 +4080,116 @@ img, video, canvas, svg { max-width: 100%; }
   </div>
 </nav>
 <script>if(window.lucide)lucide.createIcons();</script>
+
+<script>
+/* ── Gym streak sync ──────────────────────────────────────────────────── */
+(function() {
+  const GS_URL  = 'https://qznrmfrqbbkkbvvrxteu.supabase.co';
+  const GS_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF6bnJtZnJxYmJra2J2dnJ4dGV1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3MTUxMjIsImV4cCI6MjA5NDI5MTEyMn0.VPma99T8m9WqvGk4xArAwtXsAXuz6LgQps27LEefyd0';
+  const GS_H    = {
+    'Content-Type': 'application/json',
+    'apikey': GS_KEY,
+    'Authorization': 'Bearer ' + GS_KEY
+  };
+  const GS_HDRREP = Object.assign({}, GS_H, { 'Prefer': 'return=representation' });
+  const GS_HDRMRG = Object.assign({}, GS_H, { 'Prefer': 'resolution=merge-duplicates,return=representation' });
+
+  function gsVanNow() {
+    return new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Vancouver' }));
+  }
+
+  async function gsFetch() {
+    const r = await fetch(GS_URL + '/rest/v1/app_state?key=eq.streaks', { headers: GS_H });
+    if (!r.ok) throw new Error('fetch streaks ' + r.status);
+    const rows = await r.json();
+    if (!rows.length) return { data: { list: [], logs: {}, skips: {} }, ts: null };
+    return { data: rows[0].data || { list: [], logs: {}, skips: {} }, ts: rows[0].updated_at };
+  }
+
+  async function gsWrite(data, ts) {
+    const now = gsVanNow().toISOString();
+    if (ts) {
+      const r = await fetch(
+        GS_URL + '/rest/v1/app_state?key=eq.streaks&updated_at=eq.' + encodeURIComponent(ts),
+        { method: 'PATCH', headers: GS_HDRREP, body: JSON.stringify({ data, updated_at: now }) }
+      );
+      if (!r.ok) throw new Error('PATCH ' + r.status);
+      const rows = await r.json();
+      if (rows.length > 0) return;
+      throw new Error('write conflict');
+    }
+    const r = await fetch(GS_URL + '/rest/v1/app_state', {
+      method: 'POST', headers: GS_HDRMRG,
+      body: JSON.stringify({ key: 'streaks', data, updated_at: now })
+    });
+    if (!r.ok) throw new Error('INSERT ' + r.status);
+  }
+
+  // Set-union merge of logs for all source:"gym" streaks only
+  function gsMergeLogs(cloudData, gymIds, dateKey, add) {
+    const merged = JSON.parse(JSON.stringify(cloudData));
+    gymIds.forEach(id => {
+      let arr = merged.logs[id] ? merged.logs[id].slice() : [];
+      const s = new Set(arr);
+      if (add) s.add(dateKey);
+      else s.delete(dateKey);
+      merged.logs[id] = Array.from(s).sort();
+    });
+    return merged;
+  }
+
+  // Add or remove a date from all gym-source streaks, with one PATCH retry on conflict
+  window.gymStreakSync = async function gymStreakSync(dateKey, add) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { data, ts } = await gsFetch();
+      const gymIds = (data.list || []).filter(s => s.source === 'gym' && !s.archived).map(s => s.id);
+      if (!gymIds.length) return;
+      const merged = gsMergeLogs(data, gymIds, dateKey, add);
+      try {
+        await gsWrite(merged, ts);
+        return;
+      } catch (e) {
+        if (e.message === 'write conflict' && attempt < 2) continue;
+        throw e;
+      }
+    }
+  };
+
+  // One-time backfill: set-union merge all po_coach_workout_done dates → gym streak logs
+  async function gsBackfill() {
+    let doneDays = {};
+    try { doneDays = JSON.parse(localStorage.getItem('po_coach_workout_done') || '{}'); } catch {}
+    const doneKeys = Object.keys(doneDays).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k));
+    if (!doneKeys.length) return;
+
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const { data, ts } = await gsFetch();
+        const gymIds = (data.list || []).filter(s => s.source === 'gym' && !s.archived).map(s => s.id);
+        if (!gymIds.length) return;
+
+        const merged = JSON.parse(JSON.stringify(data));
+        gymIds.forEach(id => {
+          const existing = new Set(merged.logs[id] || []);
+          doneKeys.forEach(dk => existing.add(dk));
+          merged.logs[id] = Array.from(existing).sort();
+        });
+
+        try {
+          await gsWrite(merged, ts);
+          return;
+        } catch (e) {
+          if (e.message === 'write conflict' && attempt < 2) continue;
+          return; // silent on backfill — will retry next visit
+        }
+      } catch (e) {
+        return; // network error on backfill — silent, retry next visit
+      }
+    }
+  }
+
+  setTimeout(gsBackfill, 2000);
+})();
+</script>
 </body>
 </html>

@@ -1141,6 +1141,72 @@
     .ql-modal-btn.primary { background: linear-gradient(160deg, #3B82F6 0%, #2563EB 100%); color: #fff; border-color: transparent; }
     .ql-modal-btn.primary:hover { filter: brightness(1.10); }
 
+    /* ── Streaks ─────────────────────────────────────────────────────── */
+    .sk-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+    .sk-add-btn { width:28px; height:28px; border-radius:8px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); color:var(--text-secondary); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:20px; line-height:1; padding:0; -webkit-tap-highlight-color:transparent; transition:background 0.15s; }
+    .sk-add-btn:hover { background:rgba(255,255,255,0.09); }
+    .streak-row { display:flex; flex-direction:column; gap:7px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+    .streak-row:last-child { border-bottom:none; padding-bottom:0; }
+    .streak-row:first-child { padding-top:0; }
+    .streak-top { display:flex; align-items:center; gap:8px; }
+    .streak-icon { font-size:18px; line-height:1; flex-shrink:0; }
+    .streak-name { flex:1; font-size:14px; font-weight:600; color:var(--text-primary); min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .streak-count-wrap { display:flex; align-items:baseline; gap:3px; white-space:nowrap; }
+    .streak-count { font-size:21px; font-weight:700; color:var(--text-primary); line-height:1; }
+    .streak-unit { font-size:11px; font-weight:500; color:var(--text-tertiary); }
+    .streak-edit-btn { padding:4px; background:none; border:none; color:var(--text-tertiary); cursor:pointer; -webkit-tap-highlight-color:transparent; opacity:0.6; transition:opacity 0.15s; display:flex; align-items:center; }
+    .streak-edit-btn:hover { opacity:1; }
+    .streak-bottom { display:flex; align-items:center; gap:10px; min-height:22px; }
+    .streak-dots { display:flex; gap:5px; align-items:center; flex:1; }
+    .streak-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.12); flex-shrink:0; }
+    .streak-dot.done { background:var(--success, rgba(74,222,128,0.88)); }
+    .streak-dot.today { background:rgba(74,158,255,0.6); box-shadow:0 0 6px rgba(74,158,255,0.4); }
+    .streak-dot.future { opacity:0.3; }
+    .streak-week-label { font-size:11px; color:var(--text-tertiary); white-space:nowrap; }
+    .streak-log-btn { padding:5px 11px; border-radius:7px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.05); color:var(--text-secondary); font-size:11.5px; font-weight:500; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background 0.15s, color 0.15s; white-space:nowrap; flex-shrink:0; }
+    .streak-log-btn:hover { background:rgba(255,255,255,0.09); }
+    .streak-log-btn.logged { background:rgba(74,222,128,0.12); border-color:rgba(74,222,128,0.3); color:var(--success, rgba(74,222,128,0.88)); }
+    .sk-empty { color:var(--text-tertiary); font-size:13px; text-align:center; padding:12px 0; }
+
+    /* Streaks modal */
+    .sk-modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); z-index:400; display:flex; align-items:flex-end; justify-content:center; padding:0 0 calc(env(safe-area-inset-bottom,0px) + 8px); }
+    .sk-modal { width:min(480px,100%); background:rgba(22,22,24,0.97); backdrop-filter:blur(32px) saturate(140%); -webkit-backdrop-filter:blur(32px) saturate(140%); border:1px solid rgba(255,255,255,0.1); border-top-left-radius:20px; border-top-right-radius:20px; border-bottom-left-radius:12px; border-bottom-right-radius:12px; box-shadow:0 -4px 32px rgba(0,0,0,0.5); padding:20px; display:flex; flex-direction:column; gap:14px; animation:tickerExpand 200ms cubic-bezier(0.34,1.56,0.64,1) both; }
+    .sk-modal-title { font-size:15px; font-weight:700; color:var(--text-primary); margin:0; text-align:center; }
+    .sk-field { display:flex; flex-direction:column; gap:5px; }
+    .sk-label { font-size:11px; font-weight:600; color:var(--text-tertiary); }
+    .sk-input { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:9px 12px; color:var(--text-primary); font-size:14px; font-family:var(--sans); width:100%; outline:none; -webkit-appearance:none; color-scheme:dark; }
+    .sk-input:focus { border-color:rgba(74,158,255,0.5); }
+    .sk-seg { display:flex; gap:6px; }
+    .sk-seg-btn { flex:1; padding:8px 4px; border-radius:8px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.04); color:var(--text-secondary); font-size:12.5px; font-weight:500; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background 0.15s, color 0.15s, border-color 0.15s; text-align:center; }
+    .sk-seg-btn.active { background:rgba(74,158,255,0.18); border-color:rgba(74,158,255,0.4); color:#4A9EFF; }
+    .sk-modal-actions { display:flex; gap:8px; margin-top:4px; }
+    .sk-btn { flex:1; padding:11px; border-radius:11px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.06); color:var(--text-secondary); font-size:14px; font-weight:600; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background 0.15s; }
+    .sk-btn:hover { background:rgba(255,255,255,0.1); }
+    .sk-btn.primary { background:linear-gradient(135deg,#4A9EFF 0%,#2B72E6 100%); border-color:transparent; color:#fff; }
+    .sk-btn.danger { color:#FF6B6B; border-color:rgba(255,107,107,0.2); background:transparent; }
+    .sk-btn.warn { color:var(--warning,#F2C063); border-color:rgba(242,192,99,0.2); background:transparent; }
+    .sk-footer-btns { display:flex; gap:8px; }
+
+    /* ── Calendar timeline ───────────────────────────────────────────── */
+    .cal-greeting { font-size:13px; color:var(--text-secondary); margin-bottom:6px; }
+    .cal-greeting strong { color:var(--text-primary); font-weight:600; }
+    .cal-allday-wrap { display:flex; flex-direction:column; gap:4px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.06); margin-bottom:8px; }
+    .cal-allday-pill { display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.08); font-size:12px; color:var(--text-secondary); align-self:flex-start; }
+    .cal-timeline { display:flex; flex-direction:column; }
+    .cal-event-row { display:flex; align-items:flex-start; gap:10px; padding:5px 0; }
+    .cal-event-row.past { opacity:0.4; }
+    .cal-event-row.current { background:rgba(74,158,255,0.07); margin:2px -8px; padding:5px 8px; border-radius:10px; }
+    .cal-time { font-size:11px; font-weight:500; color:var(--text-tertiary); min-width:38px; flex-shrink:0; padding-top:1px; }
+    .cal-event-row.current .cal-time { color:#4A9EFF; }
+    .cal-dot { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.18); flex-shrink:0; margin-top:4px; }
+    .cal-event-row.current .cal-dot { background:#4A9EFF; box-shadow:0 0 6px rgba(74,158,255,0.5); }
+    .cal-title { font-size:13px; font-weight:500; color:var(--text-primary); flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .cal-now-line { display:flex; align-items:center; gap:6px; padding:3px 0; }
+    .cal-now-label { font-size:9px; font-weight:700; color:#4A9EFF; letter-spacing:0.06em; white-space:nowrap; }
+    .cal-now-line::after { content:""; flex:1; height:1px; background:rgba(74,158,255,0.3); }
+    .cal-day-divider { display:flex; align-items:center; gap:8px; padding:10px 0 4px; font-size:11px; color:var(--text-tertiary); font-weight:500; }
+    .cal-day-divider::before, .cal-day-divider::after { content:""; flex:1; height:1px; background:rgba(255,255,255,0.06); }
+    .cal-empty, .cal-connect { color:var(--text-tertiary); font-size:13px; text-align:center; padding:10px 0; }
 
   </style>
   <link rel="stylesheet" href="/glass.css">
@@ -1197,6 +1263,15 @@
       <div class="section-title">Quick Log</div>
       <section class="gm-card ql-card" id="quickLogCard">
         <!-- populated by qlRender() -->
+      </section>
+    </div>
+
+    <!-- ── Today's Plan (Calendar) ── -->
+    <div class="section" id="calSection">
+      <div class="section-title">Today's Plan</div>
+      <section class="gm-card">
+        <div id="calGreeting" class="cal-greeting" style="display:none"></div>
+        <div id="calContent"><div class="cal-connect">Set ICAL_URL in Vercel environment to connect your calendar.</div></div>
       </section>
     </div>
 
@@ -1310,6 +1385,18 @@
         <div class="dash-chart-canvas-wrap">
           <canvas id="habitChart"></canvas>
         </div>
+      </section>
+    </div>
+
+    <!-- ── Streaks ── -->
+    <div class="section" id="skSection">
+      <div class="section-title">Streaks</div>
+      <section class="gm-card">
+        <div class="sk-header">
+          <span style="font-size:11px;color:var(--text-tertiary)">Track your consistency</span>
+          <button type="button" class="sk-add-btn" id="skAddBtn" aria-label="Add streak">+</button>
+        </div>
+        <div id="skList"></div>
       </section>
     </div>
 
@@ -3334,6 +3421,57 @@
     </div>
   </div>
 
+  <!-- Streaks modal -->
+  <div id="skModalBackdrop" class="sk-modal-backdrop" style="display:none" role="dialog" aria-modal="true" aria-label="Streak editor">
+    <div class="sk-modal">
+      <p class="sk-modal-title" id="skModalTitle">New streak</p>
+
+      <div class="sk-field">
+        <label class="sk-label" for="skNameInput">Name</label>
+        <input class="sk-input" id="skNameInput" type="text" placeholder="e.g. Morning run" autocomplete="off">
+      </div>
+
+      <div style="display:flex;gap:10px">
+        <div class="sk-field" style="flex:0 0 72px">
+          <label class="sk-label" for="skIconInput">Icon</label>
+          <input class="sk-input" id="skIconInput" type="text" maxlength="2" placeholder="⭐" style="text-align:center;font-size:20px;padding:6px 4px">
+        </div>
+        <div class="sk-field" style="flex:1">
+          <label class="sk-label">Period</label>
+          <div class="sk-seg">
+            <button type="button" class="sk-seg-btn sk-period-btn active" data-period="daily">Daily</button>
+            <button type="button" class="sk-seg-btn sk-period-btn" data-period="weekly">Weekly</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sk-field" id="skTargetRow" style="display:none">
+        <label class="sk-label" for="skTargetInput">Target days per week</label>
+        <input class="sk-input" id="skTargetInput" type="number" min="1" max="7" value="3">
+      </div>
+
+      <div class="sk-field">
+        <label class="sk-label">Source</label>
+        <div class="sk-seg">
+          <button type="button" class="sk-seg-btn sk-source-btn active" data-source="manual">Manual</button>
+          <button type="button" class="sk-seg-btn sk-source-btn" data-source="study">Study</button>
+          <button type="button" class="sk-seg-btn sk-source-btn" data-source="gym">Gym (auto)</button>
+        </div>
+      </div>
+
+      <div class="sk-modal-actions">
+        <button type="button" class="sk-btn" id="skCancelBtn">Cancel</button>
+        <button type="button" class="sk-btn primary" id="skSaveBtn">Save</button>
+      </div>
+
+      <div class="sk-footer-btns" id="skFooterBtns" style="display:none">
+        <button type="button" class="sk-btn warn" id="skSkipBtn" style="display:none">Skip this week</button>
+        <button type="button" class="sk-btn" id="skArchiveBtn" style="display:none">Archive</button>
+        <button type="button" class="sk-btn danger" id="skDeleteBtn" style="display:none">Delete</button>
+      </div>
+    </div>
+  </div>
+
   <nav class="tabbar" aria-label="Bottom navigation">
   <div class="tabbar-inner">
     <a href="index.html"    class="tabbar-link active" aria-current="page" aria-label="Main"><i data-lucide="home"></i></a>
@@ -3503,6 +3641,521 @@
     document.addEventListener('DOMContentLoaded', qlInit, { once: true });
   } else {
     qlInit();
+  }
+})();
+</script>
+
+<!-- ── STREAKS ─────────────────────────────────────────────────────────── -->
+<script>
+(function () {
+  'use strict';
+
+  const SK_URL  = 'https://qznrmfrqbbkkbvvrxteu.supabase.co';
+  const SK_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF6bnJtZnJxYmJra2J2dnJ4dGV1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3MTUxMjIsImV4cCI6MjA5NDI5MTEyMn0.VPma99T8m9WqvGk4xArAwtXsAXuz6LgQps27LEefyd0';
+  const SK_H    = { 'Content-Type': 'application/json', 'apikey': SK_KEY, 'Authorization': 'Bearer ' + SK_KEY };
+  const SK_LKEY = 'streaks_v1';
+  const SK_AKEY = 'streaks';
+
+  // ── Date helpers ─────────────────────────────────────────────────
+  function vanNow() { return new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Vancouver' })); }
+  function vanDK(d) {
+    const v = new Date(d.toLocaleString('en-US', { timeZone: 'America/Vancouver' }));
+    return v.getFullYear() + '-' + String(v.getMonth()+1).padStart(2,'0') + '-' + String(v.getDate()).padStart(2,'0');
+  }
+  function vanWK(d) {
+    // Returns Monday's YYYY-MM-DD for the week containing d (Vancouver time)
+    const v = new Date(d.toLocaleString('en-US', { timeZone: 'America/Vancouver' }));
+    const daysFromMon = (v.getDay() + 6) % 7;
+    v.setDate(v.getDate() - daysFromMon);
+    return v.getFullYear() + '-' + String(v.getMonth()+1).padStart(2,'0') + '-' + String(v.getDate()).padStart(2,'0');
+  }
+  function addDays(dk, n) {
+    const d = new Date(dk + 'T12:00:00');
+    d.setDate(d.getDate() + n);
+    return d.toLocaleDateString('en-CA');
+  }
+
+  // ── State ────────────────────────────────────────────────────────
+  let skData = { list: [], logs: {}, skips: {} };
+
+  function normalize(d) {
+    if (!d || typeof d !== 'object') return { list: [], logs: {}, skips: {} };
+    return { list: Array.isArray(d.list) ? d.list : [], logs: (d.logs && typeof d.logs === 'object') ? d.logs : {}, skips: (d.skips && typeof d.skips === 'object') ? d.skips : {} };
+  }
+
+  // Set-union merge of two blobs — safe for multi-device use
+  function skMerge(local, remote) {
+    const l = normalize(local), r = normalize(remote);
+    const merged = { list: [], logs: {}, skips: {} };
+    const allIds = new Set([...l.list.map(s => s.id), ...r.list.map(s => s.id)]);
+    allIds.forEach(id => {
+      const ls = l.list.find(s => s.id === id), rs = r.list.find(s => s.id === id);
+      if (!ls) merged.list.push(rs);
+      else if (!rs) merged.list.push(ls);
+      else merged.list.push((ls.updatedAt || ls.createdAt || '') >= (rs.updatedAt || rs.createdAt || '') ? ls : rs);
+      const lu = new Set(l.logs[id] || []), ru = new Set(r.logs[id] || []);
+      const union = [...new Set([...lu, ...ru])].sort();
+      if (union.length) merged.logs[id] = union;
+      const lsk = new Set(l.skips[id] || []), rsk = new Set(r.skips[id] || []);
+      const su = [...new Set([...lsk, ...rsk])].sort();
+      if (su.length) merged.skips[id] = su;
+    });
+    return merged;
+  }
+
+  // ── Streak logic ─────────────────────────────────────────────────
+  function calcStreak(s) {
+    const logs = new Set(skData.logs[s.id] || []);
+    const skips = new Set(skData.skips[s.id] || []);
+    return s.period === 'weekly' ? calcWeekly(s, logs, skips) : calcDaily(s, logs);
+  }
+
+  function calcDaily(s, logs) {
+    const today = vanDK(vanNow());
+    let count = 0, cursor = logs.has(today) ? today : addDays(today, -1);
+    if (logs.has(today)) {
+      count = 1; cursor = addDays(today, -1);
+    }
+    while (logs.has(cursor) && count < 3650) { count++; cursor = addDays(cursor, -1); }
+    return { count, todayLogged: logs.has(today), today };
+  }
+
+  function calcWeekly(s, logs, skips) {
+    const target = s.target || 1;
+    const today = vanDK(vanNow());
+    const curWeek = vanWK(vanNow());
+    let thisWeekCount = 0;
+    for (let i = 0; i < 7; i++) {
+      const dk = addDays(curWeek, i);
+      if (dk > today) break;
+      if (logs.has(dk)) thisWeekCount++;
+    }
+    // Consecutive complete past weeks
+    const created = s.createdAt || '2020-01-01';
+    let count = 0, wk = addDays(curWeek, -7);
+    for (let iter = 0; iter < 260 && wk >= created; iter++) {
+      if (skips.has(wk)) { wk = addDays(wk, -7); continue; }
+      let days = 0;
+      for (let i = 0; i < 7; i++) if (logs.has(addDays(wk, i))) days++;
+      if (days >= target) { count++; wk = addDays(wk, -7); } else break;
+    }
+    return { count, thisWeekCount, target, curWeek, today };
+  }
+
+  // ── Supabase ─────────────────────────────────────────────────────
+  async function skFetchCloud() {
+    const r = await fetch(SK_URL + '/rest/v1/app_state?key=eq.' + SK_AKEY + '&select=data,updated_at', { headers: SK_H });
+    if (!r.ok) throw new Error('fetch ' + r.status);
+    const rows = await r.json();
+    return rows.length ? { data: rows[0].data, ts: rows[0].updated_at } : { data: null, ts: null };
+  }
+
+  async function skWriteCloud(data, ts) {
+    const now = new Date().toISOString();
+    if (ts) {
+      const r = await fetch(
+        SK_URL + '/rest/v1/app_state?key=eq.' + SK_AKEY + '&updated_at=eq.' + encodeURIComponent(ts),
+        { method: 'PATCH', headers: { ...SK_H, 'Prefer': 'return=representation' }, body: JSON.stringify({ data, updated_at: now }) }
+      );
+      if (!r.ok) throw new Error('PATCH ' + r.status);
+      const rows = await r.json();
+      if (rows.length > 0) return;
+      throw new Error('write conflict');
+    }
+    const r = await fetch(SK_URL + '/rest/v1/app_state', {
+      method: 'POST', headers: { ...SK_H, 'Prefer': 'resolution=merge-duplicates' },
+      body: JSON.stringify({ key: SK_AKEY, data, updated_at: now })
+    });
+    if (!r.ok) throw new Error('INSERT ' + r.status);
+  }
+
+  // ── Toast ────────────────────────────────────────────────────────
+  function skToast(msg, isErr) {
+    let el = document.getElementById('skToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'skToast';
+      el.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:8px;font-size:12px;z-index:999;max-width:300px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,0.5);pointer-events:none;transition:opacity 0.4s;border:1px solid';
+      document.body.appendChild(el);
+    }
+    el.style.background = isErr ? 'rgba(200,50,50,0.96)' : 'rgba(28,28,30,0.96)';
+    el.style.borderColor = isErr ? 'rgba(255,80,80,0.4)' : 'rgba(255,255,255,0.1)';
+    el.style.color = '#fff';
+    el.textContent = msg;
+    el.style.opacity = '1';
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.opacity = '0'; }, isErr ? 7000 : 2500);
+  }
+
+  // ── Load & save ──────────────────────────────────────────────────
+  async function skLoad() {
+    try { const local = JSON.parse(localStorage.getItem(SK_LKEY) || 'null'); if (local) { skData = normalize(local); skRender(); } } catch {}
+    try {
+      const { data } = await skFetchCloud();
+      skData = skMerge(skData, data);
+      skLocalSave(); skRender();
+    } catch (e) { console.warn('[streaks] load:', e.message); skToast('Could not load streaks — working offline', true); }
+  }
+
+  let _skSaveTimer = null, _skSaving = false, _skDirty = false;
+  function skScheduleSave() { clearTimeout(_skSaveTimer); _skSaveTimer = setTimeout(() => skSave(), 500); }
+
+  async function skSave(retries) {
+    if (retries === undefined) retries = 2;
+    if (_skSaving) { _skDirty = true; return; }
+    _skSaving = true; _skDirty = false;
+    try {
+      const { data: remote, ts } = await skFetchCloud();
+      const merged = skMerge(skData, remote);
+      await skWriteCloud(merged, ts);
+      skData = merged; skLocalSave(); skRender();
+    } catch (e) {
+      console.error('[streaks] save:', e.message);
+      skToast('Streaks not saved: ' + e.message, true);
+      if (retries > 0) { await new Promise(r => setTimeout(r, 1200)); _skSaving = false; return skSave(retries - 1); }
+    } finally {
+      _skSaving = false;
+      if (_skDirty) { _skDirty = false; skScheduleSave(); }
+    }
+  }
+
+  function skLocalSave() { try { localStorage.setItem(SK_LKEY, JSON.stringify(skData)); } catch {} }
+
+  // ── Mutations ────────────────────────────────────────────────────
+  function skLogDay(id, dk, on) {
+    const logs = [...(skData.logs[id] || [])];
+    if (on) { if (!logs.includes(dk)) { logs.push(dk); logs.sort(); } }
+    else { const i = logs.indexOf(dk); if (i >= 0) logs.splice(i, 1); }
+    skData.logs[id] = logs;
+    skLocalSave(); skRender(); skScheduleSave();
+  }
+
+  function skToggleSkip(id, wk) {
+    const skips = [...(skData.skips[id] || [])];
+    const i = skips.indexOf(wk);
+    if (i >= 0) skips.splice(i, 1); else { skips.push(wk); skips.sort(); }
+    skData.skips[id] = skips;
+    skLocalSave(); skRender(); skScheduleSave();
+  }
+
+  function skUid() { return 'sk_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+  function skAdd(f) {
+    const now = vanDK(vanNow());
+    skData.list.push({ id: skUid(), name: f.name, icon: f.icon || '⭐', period: f.period || 'daily',
+      target: f.target || 3, minMinutes: null, source: f.source || 'manual',
+      createdAt: now, updatedAt: new Date().toISOString(), archived: false, targetHistory: [] });
+    skLocalSave(); skRender(); skScheduleSave();
+  }
+
+  function skUpdate(id, f) {
+    const idx = skData.list.findIndex(s => s.id === id); if (idx < 0) return;
+    const old = skData.list[idx];
+    if (f.target != null && f.target !== old.target)
+      old.targetHistory = [...(old.targetHistory || []), { target: old.target, until: vanDK(vanNow()) }];
+    skData.list[idx] = { ...old, ...f, updatedAt: new Date().toISOString() };
+    skLocalSave(); skRender(); skScheduleSave();
+  }
+
+  function skDelete(id) {
+    skData.list = skData.list.filter(s => s.id !== id);
+    delete skData.logs[id]; delete skData.skips[id];
+    skLocalSave(); skRender(); skScheduleSave();
+  }
+
+  // ── Render ───────────────────────────────────────────────────────
+  function skRender() {
+    const el = document.getElementById('skList'); if (!el) return;
+    const active = skData.list.filter(s => !s.archived);
+    if (!active.length) { el.innerHTML = '<div class="sk-empty">No streaks yet — tap + to add one</div>'; return; }
+    el.innerHTML = '';
+    active.forEach(s => el.appendChild(buildRow(s)));
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function buildRow(s) {
+    const stats = calcStreak(s);
+    const isWeekly = s.period === 'weekly';
+    const isAuto = s.source === 'gym';
+    const today = vanDK(vanNow());
+    const todayLogged = isWeekly ? (skData.logs[s.id] || []).includes(today) : stats.todayLogged;
+
+    const row = document.createElement('div'); row.className = 'streak-row';
+    // Top
+    const top = document.createElement('div'); top.className = 'streak-top';
+    const icon = document.createElement('span'); icon.className = 'streak-icon'; icon.textContent = s.icon;
+    const name = document.createElement('span'); name.className = 'streak-name'; name.textContent = s.name;
+    const cw = document.createElement('span'); cw.className = 'streak-count-wrap';
+    const cn = document.createElement('span'); cn.className = 'streak-count'; cn.textContent = stats.count;
+    const cu = document.createElement('span'); cu.className = 'streak-unit';
+    cu.textContent = ' ' + (stats.count === 1 ? (isWeekly ? 'wk' : 'day') : (isWeekly ? 'wks' : 'days'));
+    cw.appendChild(cn); cw.appendChild(cu);
+    const eb = document.createElement('button'); eb.type = 'button'; eb.className = 'streak-edit-btn';
+    eb.setAttribute('aria-label', 'Edit ' + s.name);
+    eb.innerHTML = '<i data-lucide="ellipsis"></i>';
+    eb.onclick = () => skOpenModal(s.id);
+    top.appendChild(icon); top.appendChild(name); top.appendChild(cw); top.appendChild(eb);
+    // Bottom
+    const bot = document.createElement('div'); bot.className = 'streak-bottom';
+    const dots = document.createElement('div'); dots.className = 'streak-dots';
+    if (isWeekly) {
+      for (let i = 0; i < stats.target; i++) {
+        const d = document.createElement('span'); d.className = 'streak-dot' + (i < stats.thisWeekCount ? ' done' : ''); dots.appendChild(d);
+      }
+      const lbl = document.createElement('span'); lbl.className = 'streak-week-label';
+      lbl.textContent = 'this week ' + stats.thisWeekCount + '/' + stats.target;
+      bot.appendChild(dots); bot.appendChild(lbl);
+    } else {
+      const logs = new Set(skData.logs[s.id] || []);
+      const dow = vanNow().getDay();
+      const mon = addDays(today, -((dow + 6) % 7));
+      for (let i = 0; i < 7; i++) {
+        const dk = addDays(mon, i);
+        const isFuture = dk > today;
+        const done = !isFuture && logs.has(dk);
+        const isTod = dk === today && !done;
+        const d = document.createElement('span');
+        d.className = 'streak-dot' + (done ? ' done' : (isTod ? ' today' : (isFuture ? ' future' : ''))  );
+        dots.appendChild(d);
+      }
+      bot.appendChild(dots);
+    }
+    if (!isAuto) {
+      const lb = document.createElement('button'); lb.type = 'button';
+      lb.className = 'streak-log-btn' + (todayLogged ? ' logged' : '');
+      lb.textContent = todayLogged ? 'Logged ✓' : 'Log today';
+      lb.onclick = () => skLogDay(s.id, today, !todayLogged);
+      bot.appendChild(lb);
+    } else {
+      const al = document.createElement('span'); al.className = 'streak-week-label'; al.style.opacity = '0.45'; al.textContent = 'auto';
+      bot.appendChild(al);
+    }
+    row.appendChild(top); row.appendChild(bot);
+    return row;
+  }
+
+  // ── Modal ────────────────────────────────────────────────────────
+  let _skEditId = null, _skPendingDelete = false;
+
+  function skOpenModal(id) {
+    _skEditId = id || null; _skPendingDelete = false;
+    const s = id ? skData.list.find(x => x.id === id) : null;
+    document.getElementById('skModalTitle').textContent = s ? 'Edit streak' : 'New streak';
+    document.getElementById('skNameInput').value  = s ? s.name : '';
+    document.getElementById('skIconInput').value  = s ? s.icon : '⭐';
+    const period = s ? s.period : 'daily';
+    document.querySelectorAll('.sk-period-btn').forEach(b => b.classList.toggle('active', b.dataset.period === period));
+    document.getElementById('skTargetRow').style.display = period === 'weekly' ? '' : 'none';
+    document.getElementById('skTargetInput').value = s ? (s.target || 3) : 3;
+    const source = s ? s.source : 'manual';
+    document.querySelectorAll('.sk-source-btn').forEach(b => b.classList.toggle('active', b.dataset.source === source));
+    const footer = document.getElementById('skFooterBtns');
+    footer.style.display = s ? 'flex' : 'none';
+    const skipBtn = document.getElementById('skSkipBtn');
+    skipBtn.style.display = (s && s.period === 'weekly') ? '' : 'none';
+    document.getElementById('skArchiveBtn').style.display = s ? '' : 'none';
+    document.getElementById('skDeleteBtn').style.display = s ? '' : 'none';
+    document.getElementById('skDeleteBtn').textContent = 'Delete';
+    if (s && s.period === 'weekly') {
+      const wk = vanWK(vanNow());
+      skipBtn.textContent = (skData.skips[s.id] || []).includes(wk) ? 'Unskip this week' : 'Skip this week';
+    }
+    document.getElementById('skModalBackdrop').style.display = 'flex';
+    setTimeout(() => document.getElementById('skNameInput').focus(), 60);
+  }
+
+  function skCloseModal() { document.getElementById('skModalBackdrop').style.display = 'none'; _skEditId = null; _skPendingDelete = false; }
+
+  function skGetFields() {
+    return {
+      name:   document.getElementById('skNameInput').value.trim(),
+      icon:   document.getElementById('skIconInput').value.trim() || '⭐',
+      period: (document.querySelector('.sk-period-btn.active') || {}).dataset?.period || 'daily',
+      source: (document.querySelector('.sk-source-btn.active') || {}).dataset?.source || 'manual',
+      target: parseInt(document.getElementById('skTargetInput').value, 10) || 3,
+    };
+  }
+
+  function skDoSave() {
+    const f = skGetFields();
+    if (!f.name) { document.getElementById('skNameInput').focus(); return; }
+    if (_skEditId) skUpdate(_skEditId, f); else skAdd(f);
+    skCloseModal();
+  }
+
+  // ── Wire ─────────────────────────────────────────────────────────
+  document.getElementById('skSaveBtn').addEventListener('click', skDoSave);
+  document.getElementById('skCancelBtn').addEventListener('click', skCloseModal);
+  document.getElementById('skModalBackdrop').addEventListener('click', e => { if (e.target === e.currentTarget) skCloseModal(); });
+  document.getElementById('skAddBtn').addEventListener('click', () => skOpenModal(null));
+  document.getElementById('skNameInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); skDoSave(); } });
+
+  document.querySelectorAll('.sk-period-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sk-period-btn').forEach(x => x.classList.remove('active')); b.classList.add('active');
+    document.getElementById('skTargetRow').style.display = b.dataset.period === 'weekly' ? '' : 'none';
+    document.getElementById('skSkipBtn').style.display = (_skEditId && b.dataset.period === 'weekly') ? '' : 'none';
+  }));
+
+  document.querySelectorAll('.sk-source-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sk-source-btn').forEach(x => x.classList.remove('active')); b.classList.add('active');
+  }));
+
+  document.getElementById('skSkipBtn').addEventListener('click', () => {
+    if (!_skEditId) return;
+    const wk = vanWK(vanNow()); skToggleSkip(_skEditId, wk);
+    document.getElementById('skSkipBtn').textContent = (skData.skips[_skEditId] || []).includes(wk) ? 'Unskip this week' : 'Skip this week';
+  });
+
+  document.getElementById('skArchiveBtn').addEventListener('click', () => {
+    if (!_skEditId) return; skUpdate(_skEditId, { archived: true }); skCloseModal();
+  });
+
+  document.getElementById('skDeleteBtn').addEventListener('click', () => {
+    if (!_skEditId) return;
+    if (!_skPendingDelete) {
+      _skPendingDelete = true;
+      document.getElementById('skDeleteBtn').textContent = 'Confirm delete';
+      return;
+    }
+    skDelete(_skEditId); skCloseModal();
+  });
+
+  // ── Init ─────────────────────────────────────────────────────────
+  skLoad();
+})();
+</script>
+
+<!-- ── CALENDAR ───────────────────────────────────────────────────────────── -->
+<script>
+(function () {
+  'use strict';
+
+  const CAL_LKEY  = 'cal_cache_v1';
+  const CAL_API   = '/api/calendar';
+  const REFRESH_MS = 5 * 60 * 1000;
+
+  function vanNow() { return new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Vancouver' })); }
+  function fmtTime(isoStr) {
+    const d = new Date(isoStr);
+    const v = new Date(d.toLocaleString('en-US', { timeZone: 'America/Vancouver' }));
+    const h = v.getHours(), m = v.getMinutes();
+    return (h % 12 || 12) + (m ? ':' + String(m).padStart(2,'0') : '') + (h < 12 ? ' AM' : ' PM');
+  }
+  function esc(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  let _calData = null;
+
+  async function calFetch() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(CAL_LKEY) || 'null');
+      if (cached) { _calData = cached; calRender(); }
+    } catch {}
+    try {
+      const r = await fetch(CAL_API, { cache: 'no-store' });
+      if (!r.ok) throw new Error('API ' + r.status);
+      _calData = await r.json();
+      try { localStorage.setItem(CAL_LKEY, JSON.stringify(_calData)); } catch {}
+      calRender();
+    } catch (e) {
+      console.warn('[calendar] fetch:', e.message);
+      if (!_calData) {
+        const c = document.getElementById('calContent');
+        if (c) c.innerHTML = '<div class="cal-empty">Could not load calendar</div>';
+      }
+    }
+  }
+
+  function calRender() {
+    const content  = document.getElementById('calContent');
+    const greeting = document.getElementById('calGreeting');
+    if (!content) return;
+
+    if (!_calData || !_calData.connected) {
+      content.innerHTML = '<div class="cal-connect">Set ICAL_URL in Vercel environment to connect your calendar.</div>';
+      if (greeting) greeting.style.display = 'none';
+      return;
+    }
+
+    const now = vanNow(), nowMs = now.getTime();
+    const today = _calData.today || [], tomorrow = _calData.tomorrow || [];
+
+    // Greeting: next upcoming or current event today
+    let nextUp = null;
+    for (const ev of today) {
+      if (ev.allDay) continue;
+      const s = ev.start ? new Date(ev.start).getTime() : 0;
+      const e = ev.end   ? new Date(ev.end).getTime()   : s + 3600000;
+      if (s <= nowMs && e > nowMs) { nextUp = { ev, isCurrent: true }; break; }
+      if (s > nowMs && !nextUp) nextUp = { ev, isCurrent: false };
+    }
+    if (greeting) {
+      if (nextUp) {
+        greeting.style.display = '';
+        greeting.innerHTML = nextUp.isCurrent
+          ? 'Now: <strong>' + esc(nextUp.ev.title) + '</strong>'
+          : 'Next up: <strong>' + esc(nextUp.ev.title) + '</strong> at <strong>' + fmtTime(nextUp.ev.start) + '</strong>';
+      } else {
+        greeting.style.display = 'none';
+      }
+    }
+
+    const html = [];
+    // All-day events
+    const todayAD = today.filter(e => e.allDay);
+    if (todayAD.length) {
+      html.push('<div class="cal-allday-wrap">');
+      todayAD.forEach(e => html.push('<span class="cal-allday-pill">◇ ' + esc(e.title) + '</span>'));
+      html.push('</div>');
+    }
+    // Timed events
+    const timed = today.filter(e => !e.allDay);
+    let nowLineDone = false;
+    html.push('<div class="cal-timeline">');
+    timed.forEach((ev, i) => {
+      const s = ev.start ? new Date(ev.start).getTime() : 0;
+      const e = ev.end   ? new Date(ev.end).getTime()   : s + 3600000;
+      const isPast = e < nowMs, isCur = s <= nowMs && e > nowMs, isUp = s > nowMs;
+      if (!nowLineDone && isUp) {
+        nowLineDone = true;
+        html.push('<div class="cal-now-line"><span class="cal-now-label">NOW</span></div>');
+      }
+      const cls = isPast ? 'past' : (isCur ? 'current' : '');
+      html.push('<div class="cal-event-row ' + cls + '"><span class="cal-time">' + (ev.start ? fmtTime(ev.start) : '') + '</span><span class="cal-dot"></span><span class="cal-title">' + esc(ev.title) + '</span></div>');
+    });
+    if (!nowLineDone && timed.length && timed.every(e => e.end && new Date(e.end).getTime() < nowMs)) {
+      html.push('<div class="cal-now-line"><span class="cal-now-label">NOW</span></div>');
+    }
+    if (!timed.length && !todayAD.length) html.push('<div class="cal-empty">Nothing scheduled today</div>');
+    html.push('</div>');
+
+    // Tomorrow
+    if (tomorrow.length) {
+      html.push('<div class="cal-day-divider">Tomorrow</div>');
+      const tmrAD = tomorrow.filter(e => e.allDay);
+      if (tmrAD.length) {
+        html.push('<div class="cal-allday-wrap">');
+        tmrAD.forEach(e => html.push('<span class="cal-allday-pill">◇ ' + esc(e.title) + '</span>'));
+        html.push('</div>');
+      }
+      html.push('<div class="cal-timeline">');
+      tomorrow.filter(e => !e.allDay).forEach(ev => {
+        html.push('<div class="cal-event-row"><span class="cal-time">' + (ev.start ? fmtTime(ev.start) : '') + '</span><span class="cal-dot"></span><span class="cal-title">' + esc(ev.title) + '</span></div>');
+      });
+      html.push('</div>');
+    }
+
+    content.innerHTML = html.join('');
+  }
+
+  setInterval(() => { if (!document.hidden) calFetch(); }, REFRESH_MS);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) calFetch(); });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', calFetch, { once: true });
+  } else {
+    calFetch();
   }
 })();
 </script>
