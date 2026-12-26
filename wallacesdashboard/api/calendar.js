@@ -9,10 +9,6 @@
 
 const ical = require('node-ical');
 
-function vanNow() {
-  return new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Vancouver' }));
-}
-
 function vanDK(d) {
   const v = new Date(d.toLocaleString('en-US', { timeZone: 'America/Vancouver' }));
   const y = v.getFullYear();
@@ -21,10 +17,21 @@ function vanDK(d) {
   return `${y}-${m}-${dy}`;
 }
 
+function vanNow() {
+  return new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Vancouver' }));
+}
+
 function addDays(dk, n) {
   const d = new Date(dk + 'T12:00:00');
   d.setDate(d.getDate() + n);
   return vanDK(d);
+}
+
+// node-ical stores summary as a string or as an array when multiple SUMMARY
+// properties appear (e.g. merged base + override). Take the last value.
+function extractSummary(summary) {
+  if (Array.isArray(summary)) return String(summary[summary.length - 1] || '').trim();
+  return String(summary || '').trim();
 }
 
 module.exports = async function handler(req, res) {
@@ -37,10 +44,10 @@ module.exports = async function handler(req, res) {
   }
 
   const now = vanNow();
-  const todayDK = vanDK(now);
+  const todayDK    = vanDK(now);
   const tomorrowDK = addDays(todayDK, 1);
 
-  // Fetch window: yesterday to day after tomorrow (UTC) to catch all timezone variants
+  // Fetch window: yesterday to day after tomorrow to cover all timezone variants
   const windowStart = new Date(todayDK + 'T00:00:00-08:00');
   windowStart.setDate(windowStart.getDate() - 1);
   const windowEnd = new Date(tomorrowDK + 'T23:59:59-07:00');
@@ -53,105 +60,91 @@ module.exports = async function handler(req, res) {
     return res.status(502).json({ error: 'Failed to fetch calendar', detail: e.message });
   }
 
-  const todayEvents = [];
+  const todayEvents    = [];
   const tomorrowEvents = [];
 
-  // Build a map of RECURRENCE-ID overrides and EXDATE sets
-  const overrides = {};   // uid -> Map(recurrenceId_iso -> event)
-  const exdates = {};     // uid -> Set(date_iso)
-
   for (const key of Object.keys(events)) {
     const ev = events[key];
     if (ev.type !== 'VEVENT') continue;
-    const uid = ev.uid || key;
-
-    if (ev.recurrenceid) {
-      if (!overrides[uid]) overrides[uid] = new Map();
-      const rid = new Date(ev.recurrenceid).toISOString();
-      overrides[uid].set(rid, ev);
-    }
-
-    if (ev.exdate) {
-      if (!exdates[uid]) exdates[uid] = new Set();
-      const exd = ev.exdate;
-      const dates = Array.isArray(exd) ? exd : Object.values(exd);
-      dates.forEach(d => {
-        try { exdates[uid].add(new Date(d).toISOString()); } catch {}
-      });
-    }
-  }
-
-  for (const key of Object.keys(events)) {
-    const ev = events[key];
-    if (ev.type !== 'VEVENT') continue;
-    if (ev.recurrenceid) continue; // handled via overrides map
     if (ev.status === 'CANCELLED') continue;
 
-    const uid = ev.uid || key;
+    const isAllDay = ev.datetype === 'date';
+    const startRaw = ev.start;
+    const endRaw   = ev.end || ev.start;
 
-    function processInstance(start, end, allDay) {
-      const startISO = start instanceof Date ? start.toISOString() : String(start);
+    // Build exdate set (dates excluded from recurrence)
+    const exdates = new Set();
+    if (ev.exdate) {
+      const exd = ev.exdate;
+      const vals = Array.isArray(exd) ? exd : Object.values(exd);
+      vals.forEach(d => {
+        try {
+          // exdate entries may be Date objects or strings
+          const dk = d instanceof Date ? vanDK(d) : String(d).slice(0, 10);
+          exdates.add(dk);
+        } catch {}
+      });
+    }
 
-      // Check EXDATE
-      if (exdates[uid] && exdates[uid].has(startISO)) return;
-
-      // Check for RECURRENCE-ID override
-      let useEv = ev;
-      if (overrides[uid] && overrides[uid].has(startISO)) {
-        useEv = overrides[uid].get(startISO);
-        if (useEv.status === 'CANCELLED') return;
-      }
-
-      const title = (useEv.summary || '').trim();
+    function pushEvent(start, end, summary, allDay) {
+      const title = extractSummary(summary);
       if (!title) return;
-
-      let dk;
-      if (allDay) {
-        // allDay dates are plain date strings or Date objects — use Vancouver date
-        dk = typeof start === 'string' ? start.slice(0, 10) : vanDK(start);
-      } else {
-        dk = vanDK(start);
-      }
-
+      const dk = allDay
+        ? (typeof start === 'string' ? start.slice(0, 10) : vanDK(start))
+        : vanDK(start);
       const item = {
         title,
         start: start instanceof Date ? start.toISOString() : start,
-        end:   end instanceof Date   ? end.toISOString()   : end,
+        end:   end   instanceof Date ? end.toISOString()   : end,
         allDay
       };
-
-      if (dk === todayDK) todayEvents.push(item);
+      if (dk === todayDK)     todayEvents.push(item);
       else if (dk === tomorrowDK) tomorrowEvents.push(item);
     }
 
-    const startRaw = ev.start;
-    const endRaw   = ev.end || ev.start;
-    const allDay   = !!(ev.datetype === 'date' || ev.start?.dateOnly || ev.start?.toISOString?.()?.endsWith('T00:00:00.000Z') && ev.datetype === 'date');
-
-    // Check if it's an all-day event by seeing if it has no time component
-    const isAllDay = ev.datetype === 'date';
-
     if (ev.rrule) {
-      // Expand recurring events within our window
       let instances;
       try {
         instances = ev.rrule.between(windowStart, windowEnd, true);
       } catch {
         instances = [];
       }
+
       instances.forEach(instanceStart => {
+        const instDK = vanDK(instanceStart);
+
+        // Skip exdated instances
+        if (exdates.has(instDK)) return;
+
+        // Check for RECURRENCE-ID override or cancellation
+        // node-ical stores these in ev.recurrences keyed by Vancouver date string
+        const override = ev.recurrences && ev.recurrences[instDK];
+        if (override) {
+          if (override.status === 'CANCELLED') return;
+          // Use override's start/end/title
+          const ovStart = override.start instanceof Date ? override.start : instanceStart;
+          const duration = endRaw instanceof Date && startRaw instanceof Date
+            ? endRaw - startRaw : 0;
+          const ovEnd = override.end instanceof Date
+            ? override.end
+            : (duration ? new Date(ovStart.getTime() + duration) : ovStart);
+          pushEvent(ovStart, ovEnd, override.summary || ev.summary, isAllDay);
+          return;
+        }
+
+        // Normal instance
         const duration = endRaw instanceof Date && startRaw instanceof Date
-          ? endRaw - startRaw
-          : 0;
+          ? endRaw - startRaw : 0;
         const instanceEnd = duration ? new Date(instanceStart.getTime() + duration) : instanceStart;
-        processInstance(instanceStart, instanceEnd, isAllDay);
+        pushEvent(instanceStart, instanceEnd, ev.summary, isAllDay);
       });
     } else {
-      processInstance(startRaw, endRaw, isAllDay);
+      // Non-recurring
+      pushEvent(startRaw, endRaw, ev.summary, isAllDay);
     }
   }
 
-  // Sort by start time
+  // Sort: all-day first, then by start time
   const sortByStart = (a, b) => {
     if (a.allDay && !b.allDay) return -1;
     if (!a.allDay && b.allDay) return 1;
