@@ -149,8 +149,8 @@
           const today = todayStr();
           const count = logs[today] || 0;
           const target = 8; // rough default
-          if (count < target) showNotification('💧 Drink water', `${count} of ~${target} servings logged today — stay hydrated.`, 'water');
-        } catch { showNotification('💧 Drink water', 'Time for a glass of water!', 'water'); }
+          if (count < target) showNotification('Drink water', `${count} of ~${target} servings logged today — stay hydrated.`, 'water');
+        } catch { showNotification('Drink water', 'Time for a glass of water!', 'water'); }
       }
       setTimeout(check, ms);
     }
@@ -166,8 +166,8 @@
       try {
         const goals = JSON.parse(localStorage.getItem('goals:' + todayStr())) || [];
         const left = goals.filter(g => !g.done).length;
-        if (left > 0) showNotification('✅ To-do reminder', `You have ${left} task${left !== 1 ? 's' : ''} left today.`, tag);
-      } catch { showNotification('✅ To-do reminder', 'Check your tasks for today.', tag); }
+        if (left > 0) showNotification('To-do reminder', `You have ${left} task${left !== 1 ? 's' : ''} left today.`, tag);
+      } catch { showNotification('To-do reminder', 'Check your tasks for today.', tag); }
     }, delay);
   }
 
@@ -177,7 +177,7 @@
     setTimeout(() => {
       const tag = 'bedtime';
       if (hasFiredToday(tag)) return;
-      showNotification('🌙 Bedtime', 'Time to wind down — log your sleep tonight.', tag);
+      showNotification('Bedtime', 'Time to wind down — log your sleep tonight.', tag);
     }, delay);
   }
 
@@ -204,8 +204,8 @@
             msg = restMsgs[new Date().getDate() % restMsgs.length];
           }
         }
-        showNotification('🏋️ Gym', msg, tag);
-      } catch { showNotification('🏋️ Gym', 'Gym day — get it done.', tag); }
+        showNotification('Gym', msg, tag);
+      } catch { showNotification('Gym', 'Gym day — get it done.', tag); }
     }, delay);
   }
 
@@ -223,8 +223,8 @@
         const msg = left > 0
           ? `You have ${left} task${left !== 1 ? 's' : ''} left today — finish strong.`
           : 'All tasks done today — good work.';
-        showNotification('🌆 Evening check-in', msg, tag);
-      } catch { showNotification('🌆 Evening check-in', 'End of day check-in.', tag); }
+        showNotification('Evening check-in', msg, tag);
+      } catch { showNotification('Evening check-in', 'End of day check-in.', tag); }
     }, delay);
   }
 
@@ -257,8 +257,8 @@
         const hasSets = Object.values(logs).some(arr =>
           Array.isArray(arr) && arr.some(l => (l.date || '').slice(0, 10) === today)
         );
-        if (!hasSets) showNotification('💪 Workout missed', "Haven't hit the gym yet today — still time.", tag);
-      } catch { showNotification('💪 Workout missed', "Haven't hit the gym yet today — still time.", tag); }
+        if (!hasSets) showNotification('Workout missed', "Haven't hit the gym yet today — still time.", tag);
+      } catch { showNotification('Workout missed', "Haven't hit the gym yet today — still time.", tag); }
     }, delay);
   }
 
@@ -277,9 +277,9 @@
           String(tomorrow.getDate()).padStart(2,'0');
         const tomorrowGoals = JSON.parse(localStorage.getItem(tomorrowKey) || '[]');
         if (!tomorrowGoals.length) {
-          showNotification('📋 Plan tomorrow', 'Have you planned tomorrow yet? Write it tonight.', tag);
+          showNotification('Plan tomorrow', 'Have you planned tomorrow yet? Write it tonight.', tag);
         }
-      } catch { showNotification('📋 Plan tomorrow', 'Have you planned tomorrow yet? Write it tonight.', tag); }
+      } catch { showNotification('Plan tomorrow', 'Have you planned tomorrow yet? Write it tonight.', tag); }
     }, delay);
   }
 

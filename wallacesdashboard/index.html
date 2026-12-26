@@ -1103,43 +1103,6 @@
     .age-edit-btn:hover { opacity: 1; }
     .age-edit-btn svg { width: 11px; height: 11px; }
 
-    /* ─── Quick Log ─────────────────────────────────────────────────── */
-    .ql-card { padding: 18px 20px 16px; gap: 4px; }
-    .ql-today-total { display: flex; align-items: baseline; gap: 8px; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 11px; color: var(--text-tertiary); font-weight: 500; letter-spacing: 0; text-transform: none; }
-    .ql-today-amt { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--success); }
-    .ql-today-amt.usd { color: var(--text-secondary); }
-    .ql-today-sep { opacity: 0.4; }
-    .ql-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .ql-row:last-child { border-bottom: none; }
-    .ql-info { min-width: 0; }
-    .ql-name { font-size: 13px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ql-count-row { display: flex; align-items: center; gap: 5px; margin-top: 2px; }
-    .ql-count { font-size: 11px; color: var(--text-tertiary); font-family: var(--mono); }
-    .ql-count.warn { color: var(--warning); font-weight: 700; }
-    .ql-edit-cap { background: none; border: none; color: var(--text-tertiary); opacity: 0.55; cursor: pointer; padding: 2px; display: inline-flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
-    .ql-edit-cap:hover { opacity: 1; color: var(--text-primary); }
-    .ql-edit-cap svg { width: 11px; height: 11px; }
-    .ql-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .ql-btn { width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.05); color: var(--text-primary); font-size: 16px; font-weight: 700; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
-    .ql-btn:hover { background: rgba(255,255,255,0.09); }
-    .ql-btn:disabled { opacity: 0.3; cursor: default; }
-    .ql-btn.plus { color: #fff; background: linear-gradient(160deg, #3B82F6 0%, #2563EB 100%); border-color: transparent; }
-    .ql-btn.plus:hover { filter: brightness(1.10); }
-    .ql-empty { font-size: 12px; color: var(--text-tertiary); text-align: center; padding: 10px 0; font-style: italic; }
-
-    .ql-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(8px); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .ql-modal { background: #111113; border: 1px solid rgba(255,255,255,0.10); border-radius: 18px; width: 100%; max-width: 340px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-    .ql-modal-title { font-size: 14px; font-weight: 700; color: var(--text-primary); margin: 0; }
-    .ql-field { display: flex; flex-direction: column; gap: 5px; }
-    .ql-label { font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-tertiary); }
-    .ql-input { padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: var(--text-primary); font-family: var(--sans); font-size: 13px; width: 100%; -webkit-appearance: none; color-scheme: dark; }
-    .ql-input:focus { outline: none; border-color: rgba(107,227,164,0.4); }
-    .ql-checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); cursor: pointer; user-select: none; }
-    .ql-modal-actions { display: flex; gap: 8px; }
-    .ql-modal-btn { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.06); color: var(--text-primary); font-family: var(--sans); font-weight: 600; font-size: 13px; cursor: pointer; }
-    .ql-modal-btn:hover { background: rgba(255,255,255,0.10); }
-    .ql-modal-btn.primary { background: linear-gradient(160deg, #3B82F6 0%, #2563EB 100%); color: #fff; border-color: transparent; }
-    .ql-modal-btn.primary:hover { filter: brightness(1.10); }
 
     /* ── Streaks ─────────────────────────────────────────────────────── */
     .sk-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
@@ -1149,7 +1112,6 @@
     .streak-row:last-child { border-bottom:none; padding-bottom:0; }
     .streak-row:first-child { padding-top:0; }
     .streak-top { display:flex; align-items:center; gap:8px; }
-    .streak-icon { font-size:18px; line-height:1; flex-shrink:0; }
     .streak-name { flex:1; font-size:14px; font-weight:600; color:var(--text-primary); min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .streak-count-wrap { display:flex; align-items:baseline; gap:3px; white-space:nowrap; }
     .streak-count { font-size:21px; font-weight:700; color:var(--text-primary); line-height:1; }
@@ -1169,9 +1131,11 @@
     .sk-empty { color:var(--text-tertiary); font-size:13px; text-align:center; padding:12px 0; }
 
     /* Streaks modal */
-    .sk-modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); z-index:400; display:flex; align-items:flex-end; justify-content:center; padding:0 0 calc(env(safe-area-inset-bottom,0px) + 8px); }
-    .sk-modal { width:min(480px,100%); background:rgba(22,22,24,0.97); backdrop-filter:blur(32px) saturate(140%); -webkit-backdrop-filter:blur(32px) saturate(140%); border:1px solid rgba(255,255,255,0.1); border-top-left-radius:20px; border-top-right-radius:20px; border-bottom-left-radius:12px; border-bottom-right-radius:12px; box-shadow:0 -4px 32px rgba(0,0,0,0.5); padding:20px; display:flex; flex-direction:column; gap:14px; animation:tickerExpand 200ms cubic-bezier(0.34,1.56,0.64,1) both; }
-    .sk-modal-title { font-size:15px; font-weight:700; color:var(--text-primary); margin:0; text-align:center; }
+    .sk-modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); z-index:10000; display:flex; align-items:center; justify-content:center; padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 12px); }
+    .sk-modal { width:min(480px,100%); max-height:calc(100dvh - 120px); background:rgba(22,22,24,0.97); backdrop-filter:blur(32px) saturate(140%); -webkit-backdrop-filter:blur(32px) saturate(140%); border:1px solid rgba(255,255,255,0.1); border-radius:18px; box-shadow:0 8px 40px rgba(0,0,0,0.6); display:flex; flex-direction:column; overflow:hidden; animation:tickerExpand 200ms cubic-bezier(0.34,1.56,0.64,1) both; }
+    .sk-modal-title { font-size:15px; font-weight:700; color:var(--text-primary); margin:0; text-align:center; padding:20px 20px 0; }
+    .sk-modal-body { flex:1; overflow-y:auto; padding:14px 20px; display:flex; flex-direction:column; gap:14px; }
+    .sk-modal-footer { flex-shrink:0; padding:0 20px calc(env(safe-area-inset-bottom,0px) + 20px); display:flex; flex-direction:column; gap:8px; border-top:1px solid rgba(255,255,255,0.07); padding-top:12px; }
     .sk-field { display:flex; flex-direction:column; gap:5px; }
     .sk-label { font-size:11px; font-weight:600; color:var(--text-tertiary); }
     .sk-input { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:9px 12px; color:var(--text-primary); font-size:14px; font-family:var(--sans); width:100%; outline:none; -webkit-appearance:none; color-scheme:dark; }
@@ -1258,13 +1222,6 @@
         <p class="score-quote-author" id="scoreQuoteAuthor"></p>
       </div>
     </section>
-
-    <div class="section">
-      <div class="section-title">Quick Log</div>
-      <section class="gm-card ql-card" id="quickLogCard">
-        <!-- populated by qlRender() -->
-      </section>
-    </div>
 
     <!-- ── Today's Plan (Calendar) ── -->
     <div class="section" id="calSection">
@@ -3383,91 +3340,51 @@
   })();
   </script>
 
-  <!-- Quick Log: video popup -->
-  <div id="qlModal" class="ql-modal-backdrop" style="display:none" role="dialog" aria-modal="true">
-    <div class="ql-modal">
-      <p class="ql-modal-title" id="qlModalTitle">Log Video</p>
-      <label class="ql-checkbox-row">
-        <input type="checkbox" id="qlEditorCheck">
-        Used editor?
-      </label>
-      <div class="ql-field" id="qlEditorCostWrap" style="display:none">
-        <label class="ql-label" for="qlEditorCost">Editor cost (CAD$)</label>
-        <input class="ql-input" id="qlEditorCost" type="number" value="3.00" min="0" step="0.01">
-      </div>
-      <div class="ql-field">
-        <label class="ql-label" for="qlBonus">Bonus (optional)</label>
-        <input class="ql-input" id="qlBonus" type="number" placeholder="0.00" min="0" step="0.01">
-      </div>
-      <div class="ql-modal-actions">
-        <button type="button" class="ql-modal-btn" id="qlCancelBtn">Cancel</button>
-        <button type="button" class="ql-modal-btn primary" id="qlConfirmBtn">Confirm</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Quick Log: edit daily cap popup -->
-  <div id="qlCapModal" class="ql-modal-backdrop" style="display:none" role="dialog" aria-modal="true">
-    <div class="ql-modal">
-      <p class="ql-modal-title" id="qlCapModalTitle">Daily Cap</p>
-      <div class="ql-field">
-        <label class="ql-label" for="qlCapInput">Max videos / day</label>
-        <input class="ql-input" id="qlCapInput" type="number" min="1" step="1">
-      </div>
-      <div class="ql-modal-actions">
-        <button type="button" class="ql-modal-btn" id="qlCapCancelBtn">Cancel</button>
-        <button type="button" class="ql-modal-btn primary" id="qlCapSaveBtn">Save</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Streaks modal -->
   <div id="skModalBackdrop" class="sk-modal-backdrop" style="display:none" role="dialog" aria-modal="true" aria-label="Streak editor">
     <div class="sk-modal">
       <p class="sk-modal-title" id="skModalTitle">New streak</p>
 
-      <div class="sk-field">
-        <label class="sk-label" for="skNameInput">Name</label>
-        <input class="sk-input" id="skNameInput" type="text" placeholder="e.g. Morning run" autocomplete="off">
-      </div>
-
-      <div style="display:flex;gap:10px">
-        <div class="sk-field" style="flex:0 0 72px">
-          <label class="sk-label" for="skIconInput">Icon</label>
-          <input class="sk-input" id="skIconInput" type="text" maxlength="2" placeholder="⭐" style="text-align:center;font-size:20px;padding:6px 4px">
+      <div class="sk-modal-body">
+        <div class="sk-field">
+          <label class="sk-label" for="skNameInput">Name</label>
+          <input class="sk-input" id="skNameInput" type="text" placeholder="e.g. Morning run" autocomplete="off">
         </div>
-        <div class="sk-field" style="flex:1">
+
+        <div class="sk-field">
           <label class="sk-label">Period</label>
           <div class="sk-seg">
             <button type="button" class="sk-seg-btn sk-period-btn active" data-period="daily">Daily</button>
             <button type="button" class="sk-seg-btn sk-period-btn" data-period="weekly">Weekly</button>
           </div>
         </div>
-      </div>
 
-      <div class="sk-field" id="skTargetRow" style="display:none">
-        <label class="sk-label" for="skTargetInput">Target days per week</label>
-        <input class="sk-input" id="skTargetInput" type="number" min="1" max="7" value="3">
-      </div>
+        <div class="sk-field" id="skTargetRow" style="display:none">
+          <label class="sk-label" for="skTargetInput">Target days per week</label>
+          <input class="sk-input" id="skTargetInput" type="number" min="1" max="7" value="3">
+        </div>
 
-      <div class="sk-field">
-        <label class="sk-label">Source</label>
-        <div class="sk-seg">
-          <button type="button" class="sk-seg-btn sk-source-btn active" data-source="manual">Manual</button>
-          <button type="button" class="sk-seg-btn sk-source-btn" data-source="study">Study</button>
-          <button type="button" class="sk-seg-btn sk-source-btn" data-source="gym">Gym (auto)</button>
+        <div class="sk-field">
+          <label class="sk-label">Source</label>
+          <div class="sk-seg">
+            <button type="button" class="sk-seg-btn sk-source-btn active" data-source="manual">Manual</button>
+            <button type="button" class="sk-seg-btn sk-source-btn" data-source="study">Study</button>
+            <button type="button" class="sk-seg-btn sk-source-btn" data-source="gym">Gym (auto)</button>
+          </div>
         </div>
       </div>
 
-      <div class="sk-modal-actions">
-        <button type="button" class="sk-btn" id="skCancelBtn">Cancel</button>
-        <button type="button" class="sk-btn primary" id="skSaveBtn">Save</button>
-      </div>
+      <div class="sk-modal-footer">
+        <div class="sk-modal-actions">
+          <button type="button" class="sk-btn" id="skCancelBtn">Cancel</button>
+          <button type="button" class="sk-btn primary" id="skSaveBtn">Save</button>
+        </div>
 
-      <div class="sk-footer-btns" id="skFooterBtns" style="display:none">
-        <button type="button" class="sk-btn warn" id="skSkipBtn" style="display:none">Skip this week</button>
-        <button type="button" class="sk-btn" id="skArchiveBtn" style="display:none">Archive</button>
-        <button type="button" class="sk-btn danger" id="skDeleteBtn" style="display:none">Delete</button>
+        <div class="sk-footer-btns" id="skFooterBtns" style="display:none">
+          <button type="button" class="sk-btn warn" id="skSkipBtn" style="display:none">Skip this week</button>
+          <button type="button" class="sk-btn" id="skArchiveBtn" style="display:none">Archive</button>
+          <button type="button" class="sk-btn danger" id="skDeleteBtn" style="display:none">Delete</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3486,164 +3403,6 @@
 </nav>
 <script>if(window.lucide)lucide.createIcons();</script>
 <script src="cinematic.js" defer></script>
-
-<script src="deals-data.js"></script>
-<script>
-(function () {
-  'use strict';
-
-  let _qlPendingDealId = null;
-  let _qlCapDealId = null;
-
-  function qlRender() {
-    const card = document.getElementById('quickLogCard');
-    if (!card) return;
-    const deals = getActiveDeals();
-
-    const todayCad = totalEarnedTodayCad();
-    const todayUsd = todayCad / (_fxRate || 1.38);
-    const header = `<div class="ql-today-total">Today <span class="ql-today-amt">$${todayCad.toFixed(2)} CAD</span><span class="ql-today-sep">·</span><span class="ql-today-amt usd">$${todayUsd.toFixed(2)} USD</span></div>`;
-
-    if (!deals.length) {
-      card.innerHTML = header + '<div class="ql-empty">No active deals — add one in Content.</div>';
-      return;
-    }
-    card.innerHTML = header + deals.map(d => {
-      const cnt  = videosToday(d.id).length;
-      const cap  = getDealMaxPerDay(d);
-      const over = cnt >= cap;
-      return `
-      <div class="ql-row">
-        <div class="ql-info">
-          <div class="ql-name">${esc(d.brand_name)}</div>
-          <div class="ql-count-row">
-            <span class="ql-count${over ? ' warn' : ''}">${cnt}/${cap} today</span>
-            <button type="button" class="ql-edit-cap" data-ql-editcap="${esc(d.id)}" aria-label="Edit daily cap for ${esc(d.brand_name)}"><i data-lucide="pencil"></i></button>
-          </div>
-        </div>
-        <div class="ql-actions">
-          <button type="button" class="ql-btn" data-ql-minus="${esc(d.id)}" ${cnt > 0 ? '' : 'disabled'} aria-label="Undo last log for ${esc(d.brand_name)}">−</button>
-          <button type="button" class="ql-btn plus" data-ql-plus="${esc(d.id)}" aria-label="Log video for ${esc(d.brand_name)}">+</button>
-        </div>
-      </div>`;
-    }).join('');
-
-    card.querySelectorAll('[data-ql-plus]').forEach(btn => {
-      btn.addEventListener('click', () => qlOpenModal(btn.getAttribute('data-ql-plus')));
-    });
-    card.querySelectorAll('[data-ql-minus]').forEach(btn => {
-      btn.addEventListener('click', () => qlUndo(btn.getAttribute('data-ql-minus')));
-    });
-    card.querySelectorAll('[data-ql-editcap]').forEach(btn => {
-      btn.addEventListener('click', () => qlOpenCapModal(btn.getAttribute('data-ql-editcap')));
-    });
-    if (window.lucide) lucide.createIcons();
-  }
-
-  function qlOpenModal(dealId) {
-    _qlPendingDealId = dealId;
-    const deal = getDeal(dealId);
-    document.getElementById('qlModalTitle').textContent = 'Log Video' + (deal ? ' — ' + deal.brand_name : '');
-    document.getElementById('qlEditorCheck').checked = false;
-    document.getElementById('qlEditorCostWrap').style.display = 'none';
-    document.getElementById('qlEditorCost').value = '3.00';
-    document.getElementById('qlBonus').value = '';
-    document.getElementById('qlModal').style.display = 'flex';
-  }
-
-  function qlCloseModal() {
-    document.getElementById('qlModal').style.display = 'none';
-    _qlPendingDealId = null;
-  }
-
-  async function qlConfirm() {
-    if (!_qlPendingDealId) return;
-    const dealId      = _qlPendingDealId;
-    const usedEditor  = document.getElementById('qlEditorCheck').checked;
-    const editorCost  = usedEditor ? (parseFloat(document.getElementById('qlEditorCost').value) || 3.00) : null;
-    const bonus       = parseFloat(document.getElementById('qlBonus').value) || 0;
-    qlCloseModal();
-    try {
-      await logVideoForDeal(dealId, { bonus, usedEditor, editorCost });
-    } catch (e) { console.warn('[quick log] failed:', e.message); }
-    qlRender();
-  }
-
-  async function qlUndo(dealId) {
-    try {
-      await undoLastVideoToday(dealId);
-    } catch (e) { console.warn('[quick log undo] failed:', e.message); }
-    qlRender();
-  }
-
-  function qlOpenCapModal(dealId) {
-    _qlCapDealId = dealId;
-    const deal = getDeal(dealId);
-    document.getElementById('qlCapModalTitle').textContent = 'Daily Cap' + (deal ? ' — ' + deal.brand_name : '');
-    document.getElementById('qlCapInput').value = getDealMaxPerDay(deal);
-    document.getElementById('qlCapModal').style.display = 'flex';
-  }
-
-  function qlCloseCapModal() {
-    document.getElementById('qlCapModal').style.display = 'none';
-    _qlCapDealId = null;
-  }
-
-  async function qlSaveCap() {
-    if (!_qlCapDealId) return;
-    const dealId = _qlCapDealId;
-    const n = parseInt(document.getElementById('qlCapInput').value, 10);
-    qlCloseCapModal();
-    if (!Number.isFinite(n) || n <= 0) return;
-    try {
-      await updateDeal(dealId, { max_per_day: n });
-    } catch (e) { console.warn('[quick log] cap update failed:', e.message); }
-    qlRender();
-  }
-
-  document.getElementById('qlEditorCheck').addEventListener('change', e => {
-    document.getElementById('qlEditorCostWrap').style.display = e.target.checked ? '' : 'none';
-  });
-  document.getElementById('qlCancelBtn').addEventListener('click', qlCloseModal);
-  document.getElementById('qlConfirmBtn').addEventListener('click', qlConfirm);
-  document.getElementById('qlModal').addEventListener('click', e => {
-    if (e.target === e.currentTarget) qlCloseModal();
-  });
-
-  document.getElementById('qlCapCancelBtn').addEventListener('click', qlCloseCapModal);
-  document.getElementById('qlCapSaveBtn').addEventListener('click', qlSaveCap);
-  document.getElementById('qlCapInput').addEventListener('keydown', e => {
-    if (e.key === 'Enter') { e.preventDefault(); qlSaveCap(); }
-  });
-  document.getElementById('qlCapModal').addEventListener('click', e => {
-    if (e.target === e.currentTarget) qlCloseCapModal();
-  });
-
-  // Cross-tab sync: content.html's deal/video mutations write to the same
-  // localStorage keys — pick those up immediately if this tab is also open.
-  window.addEventListener('storage', e => {
-    if (e.key === LS_DEALS || e.key === LS_VIDEOS) qlRender();
-  });
-
-  // Keep the widget accurate if this tab is left open across a day rollover
-  // or while edits happen on another device.
-  setInterval(() => {
-    if (!document.hidden) refreshBundleFromCloud().then(qlRender);
-  }, 60 * 1000);
-
-  async function qlInit() {
-    await refreshBundleFromCloud();
-    await ensureFxRate();
-    qlRender();
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', qlInit, { once: true });
-  } else {
-    qlInit();
-  }
-})();
-</script>
 
 <!-- ── STREAKS ─────────────────────────────────────────────────────────── -->
 <script>
@@ -3842,7 +3601,7 @@
 
   function skAdd(f) {
     const now = vanDK(vanNow());
-    skData.list.push({ id: skUid(), name: f.name, icon: f.icon || '⭐', period: f.period || 'daily',
+    skData.list.push({ id: skUid(), name: f.name, period: f.period || 'daily',
       target: f.target || 3, minMinutes: null, source: f.source || 'manual',
       createdAt: now, updatedAt: new Date().toISOString(), archived: false, targetHistory: [] });
     skLocalSave(); skRender(); skScheduleSave();
@@ -3883,7 +3642,6 @@
     const row = document.createElement('div'); row.className = 'streak-row';
     // Top
     const top = document.createElement('div'); top.className = 'streak-top';
-    const icon = document.createElement('span'); icon.className = 'streak-icon'; icon.textContent = s.icon;
     const name = document.createElement('span'); name.className = 'streak-name'; name.textContent = s.name;
     const cw = document.createElement('span'); cw.className = 'streak-count-wrap';
     const cn = document.createElement('span'); cn.className = 'streak-count'; cn.textContent = stats.count;
@@ -3894,7 +3652,7 @@
     eb.setAttribute('aria-label', 'Edit ' + s.name);
     eb.innerHTML = '<i data-lucide="ellipsis"></i>';
     eb.onclick = () => skOpenModal(s.id);
-    top.appendChild(icon); top.appendChild(name); top.appendChild(cw); top.appendChild(eb);
+    top.appendChild(name); top.appendChild(cw); top.appendChild(eb);
     // Bottom
     const bot = document.createElement('div'); bot.className = 'streak-bottom';
     const dots = document.createElement('div'); dots.className = 'streak-dots';
@@ -3942,7 +3700,6 @@
     const s = id ? skData.list.find(x => x.id === id) : null;
     document.getElementById('skModalTitle').textContent = s ? 'Edit streak' : 'New streak';
     document.getElementById('skNameInput').value  = s ? s.name : '';
-    document.getElementById('skIconInput').value  = s ? s.icon : '⭐';
     const period = s ? s.period : 'daily';
     document.querySelectorAll('.sk-period-btn').forEach(b => b.classList.toggle('active', b.dataset.period === period));
     document.getElementById('skTargetRow').style.display = period === 'weekly' ? '' : 'none';
@@ -3961,15 +3718,15 @@
       skipBtn.textContent = (skData.skips[s.id] || []).includes(wk) ? 'Unskip this week' : 'Skip this week';
     }
     document.getElementById('skModalBackdrop').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
     setTimeout(() => document.getElementById('skNameInput').focus(), 60);
   }
 
-  function skCloseModal() { document.getElementById('skModalBackdrop').style.display = 'none'; _skEditId = null; _skPendingDelete = false; }
+  function skCloseModal() { document.getElementById('skModalBackdrop').style.display = 'none'; document.body.style.overflow = ''; _skEditId = null; _skPendingDelete = false; }
 
   function skGetFields() {
     return {
       name:   document.getElementById('skNameInput').value.trim(),
-      icon:   document.getElementById('skIconInput').value.trim() || '⭐',
       period: (document.querySelector('.sk-period-btn.active') || {}).dataset?.period || 'daily',
       source: (document.querySelector('.sk-source-btn.active') || {}).dataset?.source || 'manual',
       target: parseInt(document.getElementById('skTargetInput').value, 10) || 3,

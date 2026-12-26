@@ -239,7 +239,7 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(110px + env
 </header>
 
 <div class="perm-banner" id="permBanner">
-  <span class="perm-icon">🔔</span>
+  <span class="perm-icon"></span>
   <div class="perm-text" id="permText">Enable notifications to get reminders for water, tasks, bedtime, and gym.</div>
   <button class="perm-btn" id="permBtn" onclick="enableNotifs()">Enable</button>
 </div>
@@ -247,7 +247,6 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(110px + env
 <div class="notif-section-label" style="margin-top:0">Sleep Schedule</div>
 
 <div class="notif-card" id="card-sleepSchedule" style="align-items:flex-start">
-  <span class="notif-card-emoji">😴</span>
   <div class="notif-card-body">
     <div class="notif-card-title">Quiet hours</div>
     <div class="notif-card-desc">No notifications sent while you're asleep</div>
@@ -269,7 +268,6 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(110px + env
 
 <!-- Water -->
 <div class="notif-card" id="card-water">
-  <span class="notif-card-emoji">💧</span>
   <div class="notif-card-body">
     <div class="notif-card-title">Water reminder</div>
     <div class="notif-card-desc">Remind me to drink water if under target</div>
@@ -286,7 +284,6 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(110px + env
 
 <!-- To-do -->
 <div class="notif-card" id="card-todo">
-  <span class="notif-card-emoji">✅</span>
   <div class="notif-card-body">
     <div class="notif-card-title">To-do reminder</div>
     <div class="notif-card-desc">Daily reminder with tasks remaining</div>
@@ -299,7 +296,6 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(110px + env
 
 <!-- Bedtime -->
 <div class="notif-card" id="card-bedtime">
-  <span class="notif-card-emoji">🌙</span>
   <div class="notif-card-body">
     <div class="notif-card-title">Bedtime reminder</div>
     <div class="notif-card-desc">Time to wind down — log your sleep tonight</div>
@@ -312,7 +308,6 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(110px + env
 
 <!-- Gym -->
 <div class="notif-card" id="card-gym">
-  <span class="notif-card-emoji">🏋️</span>
   <div class="notif-card-body">
     <div class="notif-card-title">Gym reminder</div>
     <div class="notif-card-desc">Training days: get it done. Rest days: recover well.</div>
@@ -325,7 +320,6 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(110px + env
 
 <!-- Evening check-in -->
 <div class="notif-card" id="card-eveningCheckIn">
-  <span class="notif-card-emoji">🌆</span>
   <div class="notif-card-body">
     <div class="notif-card-title">Evening check-in</div>
     <div class="notif-card-desc">End of day push if you have tasks remaining</div>
@@ -338,7 +332,6 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(110px + env
 
 <!-- Workout missed -->
 <div class="notif-card" id="card-workoutMissed">
-  <span class="notif-card-emoji">💪</span>
   <div class="notif-card-body">
     <div class="notif-card-title">Workout missed</div>
     <div class="notif-card-desc">Fires if it's a training day and no sets logged yet</div>
@@ -351,7 +344,6 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(110px + env
 
 <!-- Plan tomorrow -->
 <div class="notif-card" id="card-planTomorrow">
-  <span class="notif-card-emoji">📋</span>
   <div class="notif-card-body">
     <div class="notif-card-title">Plan tomorrow</div>
     <div class="notif-card-desc">Reminder to write tomorrow's tasks before bed</div>
@@ -364,7 +356,6 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(110px + env
 
 <!-- Journal reminder -->
 <div class="notif-card" id="card-journal">
-  <span class="notif-card-emoji">📓</span>
   <div class="notif-card-body">
     <div class="notif-card-title">Journal reminder</div>
     <div class="notif-card-desc">Nightly reminder to log your W/L for the day</div>
@@ -377,7 +368,7 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(110px + env
 
 <!-- Test notification button -->
 <button id="testNotifBtn" style="width:100%;margin-top:8px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent" onclick="sendTestNotification()">
-  🔔 Send test notification
+  Send test notification
 </button>
 
 <nav class="tabbar" aria-label="Bottom navigation">
@@ -512,7 +503,7 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(110px + env
     const s = getSettings();
     let sent = 0;
 
-    await fireNotification("Wallace's Dashboard", '✅ Notifications pipeline working!', 'test-base');
+    await fireNotification("Wallace's Dashboard", 'Notifications pipeline working!', 'test-base');
     sent++;
 
     // Cycle through all enabled reminders with their actual logic
@@ -521,7 +512,7 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(110px + env
         const today = new Date().getFullYear() + '-' + String(new Date().getMonth()+1).padStart(2,'0') + '-' + String(new Date().getDate()).padStart(2,'0');
         const goals = JSON.parse(localStorage.getItem('goals:' + today) || '[]');
         const left = goals.filter(g => !g.done).length;
-        if (left > 0) await fireNotification('✅ To-do reminder', `You have ${left} task${left !== 1 ? 's' : ''} left today.`, 'test-todo');
+        if (left > 0) await fireNotification('To-do reminder', `You have ${left} task${left !== 1 ? 's' : ''} left today.`, 'test-todo');
       } catch {}
     }
     if ((s.eveningCheckIn || {}).enabled) {
@@ -531,18 +522,18 @@ body { padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(110px + env
         if (goals.length > 0) {
           const left = goals.filter(g => !g.done).length;
           const msg = left > 0 ? `You have ${left} tasks left today — finish strong.` : 'All tasks done today — good work.';
-          await fireNotification('🌆 Evening check-in', msg, 'test-evening');
+          await fireNotification('Evening check-in', msg, 'test-evening');
         }
       } catch {}
     }
     if ((s.workoutMissed || {}).enabled) {
-      await fireNotification('💪 Workout missed', "Haven't hit the gym yet today — still time.", 'test-workout');
+      await fireNotification('Workout missed', "Haven't hit the gym yet today — still time.", 'test-workout');
     }
     if ((s.planTomorrow || {}).enabled) {
-      await fireNotification('📋 Plan tomorrow', 'Have you planned tomorrow yet? Write it tonight.', 'test-plan');
+      await fireNotification('Plan tomorrow', 'Have you planned tomorrow yet? Write it tonight.', 'test-plan');
     }
     if ((s.journalReminder || {}).enabled) {
-      await fireNotification('📓 Journal', 'Time to journal — log your W/L for the day.', 'test-journal');
+      await fireNotification('Journal', 'Time to journal — log your W/L for the day.', 'test-journal');
     }
 
     console.log('[test notif] Sent', sent, 'notification(s)');
